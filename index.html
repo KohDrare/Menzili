@@ -787,7 +787,7 @@ html.thm-anim *,html.thm-anim *::before,html.thm-anim *::after{transition:backgr
 @keyframes lg-sheet{from{transform:translate(-50%,100%)}}
 html.glass{
   --lg-blur:blur(12px) saturate(185%) brightness(1.04);
-  --lg-bg:linear-gradient(180deg,rgba(255,255,255,.62),rgba(255,255,255,.30) 60%,rgba(255,255,255,.44));
+  --lg-bg:linear-gradient(180deg,rgba(255,255,255,.66),rgba(255,255,255,.38) 60%,rgba(255,255,255,.5)) rgba(255,255,255,.2);
   --lg-edge:inset 1.5px 1.5px 0 -.5px rgba(255,255,255,.95),inset -1px -1px 0 -.5px rgba(255,255,255,.65),inset 0 0 0 .5px rgba(255,255,255,.55),inset 0 -12px 22px -14px rgba(255,255,255,.7);
   --lg-shadow:0 4px 14px rgba(70,40,15,.10),0 14px 36px rgba(70,40,15,.10);
   --lg-group:rgba(255,255,255,.66); --lg-group-blur:blur(26px) saturate(170%);
@@ -798,7 +798,7 @@ html.glass{
 }
 html.glass.dark{
   --lg-blur:blur(10px) saturate(190%) brightness(1.12);
-  --lg-bg:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.05) 60%,rgba(255,255,255,.08));
+  --lg-bg:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.06) 60%,rgba(255,255,255,.09)) rgba(24,20,18,.52);
   --lg-edge:inset 1.5px 1.5px 0 -.5px rgba(255,255,255,.55),inset -1px -1px 0 -.5px rgba(255,255,255,.28),inset 0 0 0 .5px rgba(255,255,255,.18),inset 0 -14px 24px -12px rgba(255,255,255,.10),inset 0 12px 20px -14px rgba(255,255,255,.16);
   --lg-shadow:0 6px 18px rgba(0,0,0,.30),0 18px 48px rgba(0,0,0,.24);
   --lg-group:rgba(30,28,27,.66); --lg-group-blur:blur(26px) saturate(160%);
@@ -816,19 +816,19 @@ html.glass.dark body::before{opacity:.45} html.glass.dark body::after{opacity:.3
 @media(prefers-reduced-motion:reduce){html.glass body::before,html.glass body::after{animation:none}}
 
 /* ---------- Le verre (contrôles) ---------- */
-html.glass :is(.pills a,.plus,.atl-top .bk,.atl-top .rs,.cbar button,.offer .go,.sec-h a,.status,.nav a){position:relative}
-html.glass :is(.nav,.pf,.status,.pills a,.x,.add,.plus,.atl-top .bk,.atl-top .rs,.livep,.cbar button,.toast,.offer .go,.sec-h a){
+html.glass:root :where(.pills a,.plus,.atl-top .bk,.atl-top .rs,.cbar button,.offer .go,.sec-h a,.status,.nav a){position:relative}
+html.glass:root :where(.nav,.pf,.status,.pills a,.x,.add,.plus,.atl-top .bk,.atl-top .rs,.livep,.cbar button,.toast,.offer .go,.sec-h a){
   isolation:isolate;border:0;
   background:var(--lg-bg);backdrop-filter:var(--lg-blur);-webkit-backdrop-filter:var(--lg-blur);
   box-shadow:var(--lg-edge),var(--lg-shadow);
   transition:transform .45s cubic-bezier(.34,1.56,.64,1),box-shadow .3s,background .3s;
 }
-html.glass.lens :is(.nav,.pf,.status,.pills a,.x,.atl-top .bk,.atl-top .rs,.livep){backdrop-filter:url(#lg-lens) blur(4px) saturate(185%) brightness(1.06)}
+html.glass.lens:root :where(.nav,.pf,.status,.pills a,.x,.atl-top .bk,.atl-top .rs,.livep){backdrop-filter:url(#lg-lens) blur(4px) saturate(185%) brightness(1.06)}
 html.glass :is(.nav a,.pf,.pills a,.x,.add,.plus,.atl-top .bk,.atl-top .rs,.cbar button,.offer .go,.sec-h a)::after{
   content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;z-index:-1;
   background:radial-gradient(circle at var(--mx,50%) var(--my,50%),var(--lg-glow),rgba(255,255,255,.1) 35%,transparent 65%);transition:opacity .5s}
 html.glass :is(.nav a,.pf,.pills a,.x,.add,.plus,.atl-top .bk,.atl-top .rs,.cbar button,.offer .go,.sec-h a):active::after{opacity:1;transition:opacity .08s}
-html.glass :is(.pf,.pills a,.x,.add,.plus,.atl-top .bk,.atl-top .rs,.offer .go,.sec-h a):active{transform:scale(1.08);transition:transform .18s var(--ease)}
+html.glass:root :where(.pf,.pills a,.x,.add,.plus,.atl-top .bk,.atl-top .rs,.offer .go,.sec-h a):active{transform:scale(1.08);transition:transform .18s var(--ease)}
 html.glass .cbar button:active{transform:scale(1.025)}
 
 /* barre du haut : plus de bandeau, un dégradé flou + une pastille de verre */
@@ -933,7 +933,7 @@ html.glass{
   --g-rim:inset 0 1px 0 rgba(255,255,255,.98),inset 1px 0 0 rgba(255,255,255,.6),inset 0 -1px 0 rgba(255,255,255,.4),inset -1px 0 0 rgba(255,255,255,.3),inset 0 0 0 .5px rgba(255,255,255,.55),inset 0 0 26px rgba(255,255,255,.22);
   --g-drop:0 1px 1px rgba(90,40,10,.04),0 12px 32px rgba(90,40,10,.12);
   --g-sep:rgba(255,255,255,.6);
-  --g-tint:linear-gradient(155deg,rgba(48,32,22,.66),rgba(22,16,13,.80));
+  --g-tint:linear-gradient(155deg,rgba(46,31,22,.88),rgba(20,15,12,.94));
   --g-tint-rim:inset 0 1px 0 rgba(255,255,255,.35),inset 1px 0 0 rgba(255,255,255,.18),inset 0 0 0 .5px rgba(255,255,255,.14),inset 0 0 30px rgba(255,140,70,.10);
   --g-or:linear-gradient(180deg,rgba(255,138,72,.92),rgba(236,84,18,.94));
   --scene:
@@ -950,7 +950,7 @@ html.glass.dark{
   --g-rim:inset 0 1px 0 rgba(255,255,255,.42),inset 1px 0 0 rgba(255,255,255,.18),inset 0 -1px 0 rgba(255,255,255,.08),inset 0 0 0 .5px rgba(255,255,255,.12),inset 0 0 26px rgba(255,255,255,.05);
   --g-drop:0 14px 36px rgba(0,0,0,.35);
   --g-sep:rgba(255,255,255,.09);
-  --g-tint:linear-gradient(155deg,rgba(255,255,255,.10),rgba(255,255,255,.03));
+  --g-tint:linear-gradient(155deg,rgba(255,255,255,.10),rgba(255,255,255,.03)) rgba(16,13,11,.6);
   --g-tint-rim:var(--g-rim);
   --scene:
     radial-gradient(55% 38% at 100% 0%,rgba(242,101,34,.55),transparent 70%),
@@ -1050,6 +1050,17 @@ html.glass .oc.sel .bub{background:rgba(255,255,255,.8);box-shadow:var(--g-rim),
 html.glass.dark .oc.sel .bub{background:rgba(255,255,255,.14)}
 html.glass .atl .btn-dark,html.glass .sheet .btn-or{background:var(--g-or)!important;color:#fff!important;border-radius:999px;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.5),inset 0 0 0 .5px rgba(255,255,255,.25),0 10px 26px rgba(242,101,34,.35)!important}
 
+
+/* lisibilité */
+html.glass .mapc-b{background:rgba(255,255,255,.88)!important}
+html.glass.dark .mapc-b{background:rgba(32,28,25,.9)!important}
+html.glass .ft :is(h5,.soon,.bt){color:rgba(255,255,255,.55)}
+html.glass .ft .tg{color:rgba(255,255,255,.72)}
+html.glass :is(.atl-card,.atl-row) :is(p,span:not(.ar)){color:rgba(255,255,255,.78)}
+html.glass .atl-card .eyebrow{color:rgba(255,255,255,.6)}
+html.glass .acc p,html.glass .acc .lk{color:rgba(255,255,255,.75)}
+html.glass .sheet .sb{-webkit-mask-image:linear-gradient(to bottom,transparent,#000 16px);mask-image:linear-gradient(to bottom,transparent,#000 16px)}
+html.glass.dark .seg button[aria-pressed=true] small{color:rgba(255,255,255,.72)}
 /* PC */
 @media(min-width:1024px){html.glass .pick{width:auto;height:250px}}
 

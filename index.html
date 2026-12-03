@@ -922,6 +922,137 @@ html.dark .btn-dark{background:var(--ink);color:var(--on-ink)}
 html.glass.dark .sheet .btn-dark,html.glass.dark .atl .btn-dark{background:linear-gradient(180deg,#fff,#e9e3dc);color:#141312;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.6),0 8px 22px rgba(0,0,0,.3)}
 html.glass .atl .btn-dark{border-radius:999px}
 html.glass .shimg .x{background:var(--lg-bg);backdrop-filter:var(--lg-blur);-webkit-backdrop-filter:var(--lg-blur);box-shadow:var(--lg-edge),var(--lg-shadow)}
+
+/* =====================================================================
+   LIQUID GLASS v2 — look Apple (iOS 26) : tout devient verre
+   ===================================================================== */
+html.glass{
+  --mute:#6b6158; --ink2:#2f2a25;
+  --g-panel:linear-gradient(155deg,rgba(255,255,255,.62),rgba(255,255,255,.24) 48%,rgba(255,255,255,.38));
+  --g-blur:blur(30px) saturate(210%);
+  --g-rim:inset 0 1px 0 rgba(255,255,255,.98),inset 1px 0 0 rgba(255,255,255,.6),inset 0 -1px 0 rgba(255,255,255,.4),inset -1px 0 0 rgba(255,255,255,.3),inset 0 0 0 .5px rgba(255,255,255,.55),inset 0 0 26px rgba(255,255,255,.22);
+  --g-drop:0 1px 1px rgba(90,40,10,.04),0 12px 32px rgba(90,40,10,.12);
+  --g-sep:rgba(255,255,255,.6);
+  --g-tint:linear-gradient(155deg,rgba(48,32,22,.66),rgba(22,16,13,.80));
+  --g-tint-rim:inset 0 1px 0 rgba(255,255,255,.35),inset 1px 0 0 rgba(255,255,255,.18),inset 0 0 0 .5px rgba(255,255,255,.14),inset 0 0 30px rgba(255,140,70,.10);
+  --g-or:linear-gradient(180deg,rgba(255,138,72,.92),rgba(236,84,18,.94));
+  --scene:
+    radial-gradient(55% 38% at 100% 0%,rgba(255,110,40,.55),transparent 70%),
+    radial-gradient(50% 34% at 0% 30%,rgba(255,196,80,.55),transparent 70%),
+    radial-gradient(55% 35% at 85% 58%,rgba(255,120,150,.28),transparent 70%),
+    radial-gradient(60% 40% at 5% 95%,rgba(255,130,60,.40),transparent 70%),
+    linear-gradient(180deg,#fbeee2,#f6ece3 50%,#f8e8e0);
+}
+html.glass.dark{
+  --mute:#a9a097; --ink2:#e6dfd6;
+  --g-panel:linear-gradient(155deg,rgba(255,255,255,.13),rgba(255,255,255,.04) 48%,rgba(255,255,255,.08));
+  --g-blur:blur(30px) saturate(190%) brightness(1.08);
+  --g-rim:inset 0 1px 0 rgba(255,255,255,.42),inset 1px 0 0 rgba(255,255,255,.18),inset 0 -1px 0 rgba(255,255,255,.08),inset 0 0 0 .5px rgba(255,255,255,.12),inset 0 0 26px rgba(255,255,255,.05);
+  --g-drop:0 14px 36px rgba(0,0,0,.35);
+  --g-sep:rgba(255,255,255,.09);
+  --g-tint:linear-gradient(155deg,rgba(255,255,255,.10),rgba(255,255,255,.03));
+  --g-tint-rim:var(--g-rim);
+  --scene:
+    radial-gradient(55% 38% at 100% 0%,rgba(242,101,34,.55),transparent 70%),
+    radial-gradient(50% 34% at 0% 32%,rgba(160,40,20,.45),transparent 70%),
+    radial-gradient(55% 35% at 90% 62%,rgba(255,150,60,.20),transparent 70%),
+    radial-gradient(60% 40% at 0% 100%,rgba(242,101,34,.32),transparent 70%),
+    #070504;
+}
+html.glass::before{content:"";position:fixed;z-index:-1;width:360px;height:360px;right:-120px;top:55%;border-radius:50%;filter:blur(70px);pointer-events:none;
+  background:radial-gradient(circle,rgba(255,105,140,.45),transparent 65%);animation:lg-drift 30s ease-in-out infinite alternate-reverse}
+html.glass.dark::before{background:radial-gradient(circle,rgba(255,120,40,.35),transparent 65%)}
+html.glass body::before{opacity:.75} html.glass body::after{opacity:.6}
+
+/* --- panneaux de verre (contenu) --- */
+html.glass :is(.list,.ilist,.sp-card,.proof,.st3,.pcard,.ord,.pempty,.pts-h,.acc.in,.mapc-b){
+  background:var(--g-panel)!important;backdrop-filter:var(--g-blur);-webkit-backdrop-filter:var(--g-blur);
+  box-shadow:var(--g-rim),var(--g-drop)!important;border:0!important;border-radius:28px}
+html.glass .row+.row::before,html.glass .irow+.irow::before{background:var(--g-sep);height:.5px}
+html.glass :is(.row,.sp-card,.proof,.st3,.atl-row,.atl-card,.pick,.offer,.cat){transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
+html.glass :is(.row,.sp-card,.atl-row,.atl-card,.pick,.offer,.cat):active{transform:scale(.975);transition:transform .15s var(--ease)}
+html.glass .ph{border-radius:20px;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.5),0 6px 16px rgba(60,25,5,.14)}
+html.glass .sp-card .ic,html.glass .irow .ic{background:var(--g-panel);box-shadow:var(--g-rim);color:var(--or-d)}
+html.glass.dark .sp-card .ic,html.glass.dark .irow .ic{color:#ff9a62}
+html.glass .sp-card .chips span{background:rgba(255,255,255,.4);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.6)}
+html.glass.dark .sp-card .chips span{background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.12)}
+html.glass .st3 .n{background:var(--g-or);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+
+/* --- incontournables : photo pleine, légende en verre posée dessus --- */
+html.glass .pick{position:relative;width:176px;height:228px;border-radius:30px;background:none!important;box-shadow:var(--g-drop)!important;overflow:hidden}
+html.glass .pick .im{position:absolute;inset:0;height:auto}
+html.glass .pick .tx{position:absolute;left:7px;right:7px;bottom:7px;padding:10px 10px 10px 13px;border-radius:23px;
+  background:linear-gradient(160deg,rgba(255,255,255,.55),rgba(255,255,255,.30));backdrop-filter:blur(20px) saturate(200%);-webkit-backdrop-filter:blur(20px) saturate(200%);box-shadow:var(--g-rim)}
+html.glass.dark .pick .tx{background:linear-gradient(160deg,rgba(30,24,20,.55),rgba(20,16,14,.42))}
+html.glass .pick .tx b{font-size:14.5px}
+html.glass .pick .row2{margin-top:2px}
+html.glass .pick .pr{color:var(--ink)}
+html.glass .pick .badge{top:10px;left:10px}
+
+/* --- grandes offres : plaque de verre sur la photo --- */
+html.glass .offer{border-radius:36px;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.35),0 22px 50px rgba(90,35,5,.28)}
+html.glass .offer::after{background:linear-gradient(180deg,#0000 55%,#0000004d 100%)}
+html.glass .offer .in{inset:auto 10px 10px 10px;padding:18px 18px 16px;border-radius:28px;
+  background:linear-gradient(160deg,rgba(255,255,255,.22),rgba(255,255,255,.08));backdrop-filter:blur(22px) saturate(190%);-webkit-backdrop-filter:blur(22px) saturate(190%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 1px 0 0 rgba(255,255,255,.25),inset 0 0 0 .5px rgba(255,255,255,.22),0 10px 30px rgba(0,0,0,.18)}
+html.glass .offer h2{font-size:33px;margin-top:10px}
+html.glass .offer .foot{margin-top:12px}
+html.glass .offer .kick{background:var(--g-or);box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+html.glass .offer .kick.lt{background:rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 0 0 .5px rgba(255,255,255,.3)}
+html.glass .offer .go{background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,.78))!important;color:#141312!important;box-shadow:inset 0 1px 0 #fff,0 6px 16px rgba(0,0,0,.2)!important}
+
+/* --- catégories : anneau de verre --- */
+html.glass .cat .c{border:0;padding:4px;background:var(--g-panel);backdrop-filter:var(--g-blur);-webkit-backdrop-filter:var(--g-blur);box-shadow:var(--g-rim),var(--g-drop);width:74px;height:74px}
+html.glass .cat .c img{border-radius:50%}
+html.glass .cat{color:var(--ink);font-weight:650}
+
+/* --- cartes sombres → verre teinté --- */
+html.glass :is(.atl-card,.atl-row,.acc:not(.in)){background:radial-gradient(90% 90% at 100% 0%,rgba(242,101,34,.30),transparent 60%),var(--g-tint)!important;
+  backdrop-filter:blur(30px) saturate(190%);-webkit-backdrop-filter:blur(30px) saturate(190%);box-shadow:var(--g-tint-rim),0 18px 44px rgba(60,25,5,.22)!important;color:#fff}
+html.glass .atl-card{border-radius:34px}
+html.glass .atl-row{border-radius:28px}
+html.glass :is(.atl-card .go,.atl-row .ar,.mapc-go,.acc .ab){background:var(--g-or);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 6px 16px rgba(242,101,34,.35)}
+html.glass .acc input{background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.18)}
+html.glass .ft{background:radial-gradient(80% 60% at 100% 0%,rgba(242,101,34,.25),transparent 60%),var(--g-tint)!important;border-radius:36px;
+  box-shadow:var(--g-tint-rim),0 18px 44px rgba(60,25,5,.22)!important;backdrop-filter:blur(30px) saturate(190%);-webkit-backdrop-filter:blur(30px) saturate(190%)}
+html.glass .ft .soc a{background:rgba(255,255,255,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 0 0 .5px rgba(255,255,255,.14);border-radius:50%}
+html.glass .ft :is(.cols,.bt){border-top-color:rgba(255,255,255,.1)}
+
+/* --- en-tête et barre panier plus « verre » --- */
+html.glass .nav{padding:5px;gap:2px}
+html.glass .nav a{padding:8px 13px}
+html.glass .pf{width:42px;height:42px}
+html.glass .cbar button,html.glass.dark .cbar button{background:var(--g-or);border-radius:999px;
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.55),inset 1px 0 0 rgba(255,255,255,.25),inset 0 0 0 .5px rgba(255,255,255,.3),inset 0 -8px 18px rgba(160,40,0,.25),0 14px 34px rgba(242,101,34,.38)}
+html.glass .cbar .n{background:rgba(255,255,255,.26)!important;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.4)}
+
+/* --- feuilles : flottantes, arrondies partout (iOS 26) --- */
+@media(max-width:1023px){
+  html.glass .sheet{bottom:calc(8px + var(--sb)*0);width:calc(100% - 16px);max-height:calc(100% - 52px - var(--st));border-radius:40px}
+  html.glass .sheet .shimg{border-radius:40px 40px 0 0}
+}
+html.glass .sheet{background:linear-gradient(170deg,rgba(255,255,255,.74),rgba(255,248,242,.86))!important;backdrop-filter:blur(44px) saturate(220%);-webkit-backdrop-filter:blur(44px) saturate(220%);
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.98),inset 1px 0 0 rgba(255,255,255,.6),inset 0 0 0 .5px rgba(255,255,255,.6),0 30px 80px rgba(70,25,5,.32)!important}
+html.glass.dark .sheet{background:linear-gradient(170deg,rgba(60,52,47,.70),rgba(24,20,18,.88))!important;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.35),inset 0 0 0 .5px rgba(255,255,255,.12),0 30px 80px rgba(0,0,0,.6)!important}
+html.glass .sheet :is(.pcard,.ord,.pempty,.pts-h,.acc.in){background:rgba(255,255,255,.5)!important;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.8),0 2px 10px rgba(90,40,10,.05)!important;border-radius:24px}
+html.glass.dark .sheet :is(.pcard,.ord,.pempty,.pts-h,.acc.in){background:rgba(255,255,255,.06)!important;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.1)!important}
+html.glass .sheet .plink{border-bottom-color:color-mix(in srgb,var(--ink) 8%,transparent)}
+html.glass .scrim{backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+html.glass .thm button{background:rgba(255,255,255,.45);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.8)}
+html.glass.dark .thm button{background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.1)}
+html.glass .thm button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--or),0 6px 18px rgba(242,101,34,.2)}
+
+/* --- Atelier --- */
+html.glass .atl .panel{border-radius:40px 40px 0 0;background:linear-gradient(170deg,rgba(255,255,255,.62),rgba(255,248,242,.80))!important;backdrop-filter:blur(40px) saturate(210%);-webkit-backdrop-filter:blur(40px) saturate(210%);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.95),0 -16px 40px rgba(70,25,5,.12)!important}
+html.glass.dark .atl .panel{background:linear-gradient(170deg,rgba(60,52,47,.62),rgba(24,20,18,.86))!important;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.3)!important}
+html.glass .oc .bub{background:var(--g-panel);box-shadow:var(--g-rim)}
+html.glass .oc.sel .bub{background:rgba(255,255,255,.8);box-shadow:var(--g-rim),0 0 0 2.5px var(--or),0 8px 20px rgba(242,101,34,.3)}
+html.glass.dark .oc.sel .bub{background:rgba(255,255,255,.14)}
+html.glass .atl .btn-dark,html.glass .sheet .btn-or{background:var(--g-or)!important;color:#fff!important;border-radius:999px;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.5),inset 0 0 0 .5px rgba(255,255,255,.25),0 10px 26px rgba(242,101,34,.35)!important}
+
+/* PC */
+@media(min-width:1024px){html.glass .pick{width:auto;height:250px}}
+
 /* ---------- Choix du thème (profil) ---------- */
 .thm{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .thm button{border-radius:20px;padding:8px 8px 10px;background:var(--soft);text-align:center;font-size:14px;font-weight:700;color:var(--ink);box-shadow:inset 0 0 0 1.5px transparent;transition:box-shadow .25s,transform .25s var(--ease)}

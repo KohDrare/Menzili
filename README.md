@@ -15,6 +15,27 @@ Tout se trouve dans `index.html` (page unique, sans dépendances) :
 - `OFFERS` : les grandes offres de l'accueil (à valider avec le patron)
 - `ATL` : ingrédients et prix de l'Atelier (sandwich sur mesure). Visuels : `assets/atelier/` — un calque 900×360 par ingrédient (même cadre que le pain, on les empile), `pain-dessus.webp` pour le couvercle qui se referme à la fin, et `ic/` pour les pastilles de choix
 
+### ⚠ Après chaque changement de prix
+
+Le serveur vérifie les prix de chaque commande avec un **catalogue** (pour qu'on ne puisse pas payer moins en trafiquant son panier). Quand un prix change dans `MENU` ou `ATL` :
+
+1. `node tools/gen-catalog.mjs` (regénère `supabase/catalogue.sql` à partir du site)
+2. Supabase › SQL Editor : exécuter `supabase/catalogue.sql`
+
+Si on oublie : les commandes passent quand même, mais le personnel voit « ⚠ Catalogue à mettre à jour » sur la commande.
+
+## Sécurité
+
+- Base de données : aucune table n'est lisible ou modifiable directement par un visiteur ; tout passe par des fonctions qui vérifient qui appelle (RLS + `security definer`).
+- `supabase/securite.sql` (à exécuter une fois, **après** `catalogue.sql`) :
+  - prix, réduction Saint-Pierre et minimum de livraison **recalculés par le serveur** ; un panier trafiqué est corrigé et signalé « ⚠ Prix corrigé » au personnel ;
+  - livraisons du jour refusées après 10:30 (heure de Bruxelles) ;
+  - anti-spam : 6 commandes / 10 min par numéro, 20 par appareil (IP stockée seulement sous forme d'empreinte), 80 au total ;
+  - codes de suivi et QR générés avec un générateur aléatoire cryptographique.
+- Pages : politique de sécurité du contenu (CSP) qui n'autorise que Supabase, Google Fonts et la carte Google ; bibliothèque Supabase en version figée (`2.120.0`).
+- Espace personnel : bandeau rouge si la connexion ou la session est perdue (les commandes ne s'actualisent plus).
+- La clé `sb_publishable_…` dans le code est publique par nature. **Ne jamais mettre la clé secrète (`sb_secret_…`) dans le site.**
+
 ## Hébergement
 
 GitHub Pages, branche `main`, dossier racine.

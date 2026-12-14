@@ -2,6 +2,8 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://uhydikiumxveesktvfps.supabase.co wss://uhydikiumxveesktvfps.supabase.co https://cdn.jsdelivr.net; frame-src https://maps.google.com https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f6f2ec">
 <title>Menzïli — Commander en ligne · Rue Haute, Bruxelles</title>
@@ -360,9 +362,13 @@ img{display:block}
 .oc .lb{font-size:12.5px;font-weight:650;text-align:center;line-height:1.2;color:var(--ink2)}
 .oc .pp{font-size:11.5px;color:var(--mute);margin-top:-4px}
 .oc.dis{opacity:.35;pointer-events:none}
+.opts.many{display:grid;grid-auto-flow:column;grid-template-rows:repeat(2,auto);grid-auto-columns:82px;row-gap:12px}
+.oc .lb{max-width:84px}
+.cl .th .th-ic{display:grid;place-items:center;width:100%;height:100%}
+.cl .th .th-ic svg{width:72%;height:84%;object-fit:contain}
 .atl-f{display:flex;gap:10px;padding:12px 16px 0}
-.recap-l{padding:10px 20px 0;max-height:30vh;overflow:auto}
-.recap-l .rl{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.recap-l{padding:8px 20px 0;max-height:38vh;overflow:auto}
+.recap-l .rl{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14.5px}
 .recap-l .rl span{color:var(--mute);min-width:74px}
 .recap-l .rl b{font-weight:600;text-align:right;flex:1}
 .recap-l .rl button{color:var(--or-d);font-weight:650;font-size:13px;margin-left:10px}
@@ -744,6 +750,8 @@ img{display:block}
   .panel{grid-column:2;grid-row:2;align-self:center;margin:0 0 40px;border-radius:30px;padding:26px 0 22px;max-height:calc(100vh - 150px);display:flex;flex-direction:column;box-shadow:0 20px 50px #3b241014;min-width:0}
   .ph-h h2{font-size:26px}
   .opts{display:grid;grid-template-columns:repeat(4,1fr);overflow-y:auto;overflow-x:hidden;padding:20px 24px 8px;gap:16px 8px;max-height:52vh;scroll-snap-type:none}
+  .opts.many{grid-auto-flow:row;grid-template-rows:none;grid-auto-columns:auto}
+  .opts .oc{width:auto}
   .oc{width:auto}
   .oc .bub{width:84px;height:84px}
   .oc .bub svg{width:68px;height:68px}
@@ -1225,7 +1233,7 @@ const ART_OLD = (() => {
     patate: { n: 9, s: [.9, 1.1] }, oignonfrit: { n: 13, s: [.8, 1.1] }, olive: { n: 8, s: [.9, 1] }, croquette: { n: 3, s: [.9, 1] },
   };
 
-  const SAUCE = { andalouse: "#f08a3c", samourai: "#e25a2b", algerienne: "#e9b97c", americaine: "#f3a35b", mayo: "#fff4cf", ketchup: "#c62828", cocktail: "#f3a49c", harissa: "#a81b1b" };
+  const SAUCE = { andalouse: "#f08a3c", samourai: "#e25a2b", algerienne: "#e9b97c", americaine: "#f3a35b", mayo: "#fff4cf", ketchup: "#c62828", cocktail: "#f3a49c", harissa: "#a81b1b", pilipili: "#d8401e", blanche: "#f4f0e6", brasil: "#f2b630", tartare: "#e6ddb4" };
 
   /* --- point aléatoire dans le pain --- */
   const ANG = -14 * Math.PI / 180;
@@ -1317,14 +1325,16 @@ const ART = (() => {
   const SRC = id => `assets/atelier/${id}.webp`;
   const K = 380 / 900, W = 380, H = 360 * K, X = 10;      // calque posé sur 380 px de large
   const TOP = 62 * K;                                     // bord haut du pain dans le calque (charnière)
-  const ORDER = ["salade", "marine", "pane", "viande", "poisson", "merguez", "boulette", "tomate", "oignon", "carotte",
+  const ORDER = ["salade", "marine", "pane", "viande", "poisson", "merguez", "kefta", "boulette", "tomate", "oignon", "mais", "carotte",
                  "fromage", "feta", "oeuf", "poivron", "patate", "olive", "croquette", "oignonfrit"];
-  const layersOf = k => k === "mixte" ? ["marine", "viande"] : [k];
+  /* ingrédients qui réutilisent un dessin existant */
+  const AL = { hamburger: "viande", cordonbleu: "croquette", sandwich: "pain", panini: "pain", durum: "tortilla" };
+  const layersOf = k => k === "mixte" ? ["marine", "viande"] : [AL[k] || k];
   let UID = 0;
   const img = (id, y) => `<image href="${SRC(id)}" x="${X}" y="${y.toFixed(1)}" width="${W}" height="${H.toFixed(1)}"/>`;
   /* sel = {base, items, sauces} ; opts.y = position verticale ; opts.lid = couvercle (pain) */
   function scene(sel, fresh, opts = {}) {
-    const y = opts.y ?? 124, base = sel.base || "pain";
+    const y = opts.y ?? 124, base = AL[sel.base] || sel.base || "pain";
     let o = `<ellipse cx="200" cy="${(y + H - 14).toFixed(0)}" rx="178" ry="16" fill="#3b2410" opacity=".13"/>`;
     o += `<g class="ly" data-k="base">${img(base, y)}</g>`;
     const items = sel.items.flatMap(k => layersOf(k).map(l => [k, l]));
@@ -1349,13 +1359,15 @@ const ART = (() => {
   }
   function icon(id) {
     if (ART_OLD.SAUCE[id]) return ART_OLD.icon(id);
-    if (id === "pain" || id === "tortilla")
+    if (id === "panini") return `<g transform="rotate(-18)"><image href="${SRC("pain-dessus")}" x="-40" y="-16" width="80" height="32"/><g stroke="#6b3a12" stroke-opacity=".55" stroke-width="2.4" stroke-linecap="round"><path d="M-24-9l6 18M-10-11l6 22M4-11l6 22M18-9l6 18"/></g></g>`;
+    id = AL[id] || id;
+    if (id === "pain" || id === "tortilla" || id === "msemen")
       return `<g transform="rotate(-18)"><image href="${SRC(id === "pain" ? "pain-dessus" : id)}" x="-40" y="-16" width="80" height="32"/></g>`;
     const ic = (l, x = -36, y = -36, w = 72) => `<image href="${SRC("ic/" + l)}" x="${x}" y="${y}" width="${w}" height="${w}"/>`;
     if (id === "mixte") return ic("viande", -34, -30, 56) + ic("marine", -20, -24, 60);
     return ic(id);
   }
-  const ALL = ["pain", "pain-dessus", "tortilla", ...ORDER, ...Object.keys(ART_OLD.SAUCE), ...ORDER.map(x => "ic/" + x)];
+  const ALL = ["pain", "pain-dessus", "tortilla", "msemen", ...ORDER, ...Object.keys(ART_OLD.SAUCE), ...ORDER.map(x => "ic/" + x)];
   let pre = false;
   function preload() { if (pre) return; pre = true; ALL.forEach(id => { const i = new Image(); i.src = SRC(id) }) }
   return { scene, icon, setLid, preload, SAUCE: ART_OLD.SAUCE };
@@ -1414,9 +1426,9 @@ const CONFIG = {
    ===================================================================== */
 const o=(l,p=0)=>({label:l,price:p});
 const FORMAT={id:"format",label:"Pain ou tortilla",type:"single",required:true,defaults:["Pain"],options:[o("Pain"),o("Tortilla",1.5)]};
-const SAUCES={id:"sauce",label:"Sauces",sub:"2 maximum",type:"multi",max:2,options:["Andalouse","Samouraï","Algérienne","Américaine","Mayonnaise","Ketchup","Cocktail","Harissa"].map(l=>o(l))};
-const CRUD={id:"crud",label:"Crudités",sub:"Décoche ce que tu ne veux pas",type:"multi",max:9,defaults:["Salade","Tomate","Oignon","Carotte"],options:["Salade","Tomate","Oignon","Carotte"].map(l=>o(l))};
-const SUPPL={id:"sup",label:"Suppléments",type:"multi",max:9,options:[o("Fromage",.5),o("Feta",.5),o("Œuf",1),o("Poivron",1),o("Patate",1),o("Oignon frit",.5),o("Olive",1),o("Croquette fromage",1)]};
+const SAUCES={id:"sauce",label:"Sauces",sub:"2 maximum",type:"multi",max:2,options:["Andalouse","Mayonnaise","Ketchup","Pili pili","Samouraï","Blanche","Cocktail","Algérienne","Harissa","Brasil","Tartare"].map(l=>o(l))};
+const CRUD={id:"crud",label:"Crudités",sub:"Décoche ce que tu ne veux pas",type:"multi",max:9,defaults:["Salade","Tomate","Oignon","Carotte"],options:["Salade","Tomate","Oignon","Maïs","Carotte"].map(l=>o(l))};
+const SUPPL={id:"sup",label:"Suppléments",type:"multi",max:9,options:[o("Œuf",1),o("Fromage",.5),o("Pomme de terre",1),o("Oignon frit",.5),o("Poivron",1),o("Fêta",1),o("Croquette de fromage",1),o("Olive",1)]};
 const VIANDE={id:"viande",label:"Ta viande",type:"single",required:true,options:["Poulet mariné","Poulet pané","Viande","Merguez","Boulette","Mixte"].map(l=>o(l))};
 const TAILLE={id:"taille",label:"Taille",type:"single",required:true,defaults:["Moyen"],options:[o("Moyen"),o("Extra L",5)]};
 const PSUP={id:"psup",label:"Suppléments",type:"multi",max:2,options:[o("Poulet",1),o("Fromage",.5)]};
@@ -1435,7 +1447,7 @@ const MENU=[
     {id:"s4",name:"Poisson pané",desc:"Filet de poisson pané, crudités et sauce au choix.",price:8,groups:HOT,atl:"poisson"},
     {id:"s5",name:"Merguez",desc:"Merguez grillées, crudités et sauce au choix.",price:7.5,groups:HOT,atl:"merguez"},
     {id:"s6",name:"Mixte",desc:"Le mélange de viandes, pour les grosses faims.",price:8,groups:HOT,atl:"mixte"},
-    {id:"s7",name:"Hamburger",desc:"Steak haché, crudités et sauce au choix.",price:6.5,groups:HOT},
+    {id:"s7",name:"Hamburger",desc:"Steak haché, crudités et sauce au choix.",price:6.5,groups:HOT,atl:"hamburger"},
     {id:"s8",name:"Boulette",desc:"Boulette maison, crudités et sauce au choix.",price:6.5,groups:HOT,atl:"boulette"},
     {id:"s9",name:"Panini",desc:"Panini chaud et croustillant.",price:7.5,groups:[SUPPL]},
   ]},
@@ -1478,22 +1490,43 @@ const OFFERS=[
 ];
 const PICKS=["s1","s2","o1","a2","s6","p1"];
 
-/* ATELIER — ingrédients (prix = sandwich de la carte) */
+/* ATELIER — liste du patron (déc. 2026). Le sandwich = prix de la viande + pain + suppléments ;
+   la boisson et les extras deviennent des lignes séparées dans le panier. */
 const ATL={
   steps:[
     {k:"base",title:"Ton pain",type:"single"},
     {k:"viande",title:"Ta viande",type:"single"},
     {k:"crud",title:"Tes crudités",type:"multi",sub:"Autant que tu veux"},
     {k:"sauces",title:"Tes sauces",type:"multi",max:2,sub:"2 maximum"},
-    {k:"extras",title:"Les petits plus",type:"multi",sub:"Optionnel"},
+    {k:"supps",title:"Suppléments",type:"multi",sub:"Optionnel"},
+    {k:"boisson",title:"Ta boisson",type:"single",opt:true,sub:"Optionnel · 2 € (Capri-Sun 1 €)"},
+    {k:"extras",title:"Un petit extra ?",type:"multi",sub:"Optionnel · juste avant de finaliser"},
     {k:"recap",title:"Ta création"},
   ],
-  base:[{id:"pain",label:"Pain",price:0},{id:"tortilla",label:"Tortilla",price:1.5}],
-  viande:[{id:"marine",label:"Poulet mariné",price:7},{id:"pane",label:"Poulet pané",price:7},{id:"viande",label:"Viande",price:8},{id:"merguez",label:"Merguez",price:7.5},{id:"boulette",label:"Boulette",price:6.5},{id:"poisson",label:"Poisson pané",price:8},{id:"mixte",label:"Mixte",price:8}],
-  crud:[{id:"salade",label:"Salade"},{id:"tomate",label:"Tomate"},{id:"oignon",label:"Oignon"},{id:"carotte",label:"Carotte"}],
-  sauces:[{id:"andalouse",label:"Andalouse"},{id:"samourai",label:"Samouraï"},{id:"algerienne",label:"Algérienne"},{id:"americaine",label:"Américaine"},{id:"mayo",label:"Mayonnaise"},{id:"ketchup",label:"Ketchup"},{id:"cocktail",label:"Cocktail"},{id:"harissa",label:"Harissa"}],
-  extras:[{id:"fromage",label:"Fromage",price:.5},{id:"feta",label:"Feta",price:.5},{id:"oeuf",label:"Œuf",price:1},{id:"poivron",label:"Poivron",price:1},{id:"patate",label:"Patate",price:1},{id:"oignonfrit",label:"Oignon frit",price:.5},{id:"olive",label:"Olive",price:1},{id:"croquette",label:"Croquette fromage",price:1}],
+  base:[{id:"sandwich",label:"Sandwich",price:0},{id:"durum",label:"Durum",price:0},{id:"panini",label:"Panini",price:.5},{id:"msemen",label:"Msemen",price:1}],
+  viande:[{id:"marine",label:"Poulet mariné",price:7},{id:"pane",label:"Poulet pané",price:7},{id:"hamburger",label:"Hamburger",price:6.5},{id:"boulette",label:"Boulette",price:6.5},
+    {id:"merguez",label:"Merguez",price:7.5},{id:"kefta",label:"Kefta",price:7.5},{id:"cordonbleu",label:"Cordon bleu",price:7.5},{id:"poisson",label:"Poisson pané",price:8}],
+  crud:[{id:"salade",label:"Salade"},{id:"tomate",label:"Tomate"},{id:"oignon",label:"Oignon"},{id:"mais",label:"Maïs"},{id:"carotte",label:"Carotte"}],
+  sauces:[{id:"andalouse",label:"Andalouse"},{id:"mayo",label:"Mayonnaise"},{id:"ketchup",label:"Ketchup"},{id:"pilipili",label:"Pili pili"},{id:"samourai",label:"Samouraï"},{id:"blanche",label:"Blanche"},
+    {id:"cocktail",label:"Cocktail"},{id:"algerienne",label:"Algérienne"},{id:"harissa",label:"Harissa"},{id:"brasil",label:"Brasil"},{id:"tartare",label:"Tartare"}],
+  supps:[{id:"oeuf",label:"Œuf",price:1},{id:"fromage",label:"Fromage",price:.5},{id:"patate",label:"Pomme de terre",price:1},{id:"oignonfrit",label:"Oignon frit",price:.5},{id:"poivron",label:"Poivron",price:1},
+    {id:"feta",label:"Fêta",price:1},{id:"croquette",label:"Croquette de fromage",price:1},{id:"tortilla",label:"Tortilla",price:1.5},{id:"olive",label:"Olive",price:1}],
+  boisson:[{id:"eau",label:"Eau",price:2,c:"#4aa8e8",l:"#fff",w:1},{id:"coca",label:"Coca",price:2,c:"#e41e2b",l:"#fff"},{id:"cocazero",label:"Coca zéro",price:2,c:"#1b1b1b",l:"#e41e2b"},
+    {id:"palescola",label:"Pales cola",price:2,c:"#2b1d4f",l:"#e8c547"},{id:"palesmojito",label:"Pales mojito myrtille",price:2,c:"#3b3f8f",l:"#8fd18b"},{id:"palespeche",label:"Pales pêche blanche violette",price:2,c:"#7a3e8c",l:"#f6c6a8"},
+    {id:"sprite",label:"Sprite",price:2,c:"#11a04a",l:"#ffd400"},{id:"fanta",label:"Fanta Orange",price:2,c:"#ff8a00",l:"#1f5fbf"},{id:"ayran",label:"Ayran",price:2,c:"#f1f1ea",l:"#2b6cb0"},
+    {id:"spa",label:"Eau Spa",price:2,c:"#7cc3ef",l:"#e2262c",w:1},{id:"icetea",label:"Ice tea pêche",price:2,c:"#d98a1c",l:"#fff3d0"},{id:"oasisfraise",label:"Oasis fraise",price:2,c:"#e0315a",l:"#f9d54a"},
+    {id:"oasistropical",label:"Oasis tropical",price:2,c:"#f7a400",l:"#e0315a"},{id:"loozapeche",label:"Looza pêche",price:2,c:"#f39a4c",l:"#2f7d3b"},{id:"loozapomme",label:"Looza pomme",price:2,c:"#7bbf3a",l:"#2f7d3b"},
+    {id:"caprisun",label:"Capri-Sun",price:1,c:"#c9ccd1",l:"#e94b3c"}],
+  extras:[{id:"tiraspeculos",label:"Tiramisu spéculoos",price:3.5,ic:"tira",col:"#b8763a"},{id:"tirabueno",label:"Tiramisu Bueno",price:3.5,ic:"tira",col:"#7a4a2a"},
+    {id:"croquettes3",label:"Croquettes de fromage (3 pc)",price:4,ic:"croquette"},{id:"bouletteSauce",label:"Boulette avec sauce",price:2.5,ic:"boulette"}],
 };
+/* petits visuels des boissons et des extras de l'Atelier */
+const TIRA=c=>`<g transform="scale(.95)"><path d="M-22-14h44l-6 38a6 6 0 0 1-6 5h-20a6 6 0 0 1-6-5z" fill="#fff" fill-opacity=".55" stroke="#cdbfae" stroke-width="2"/><path d="M-20-6h40l-1.6 8h-36.8z" fill="#f6ead2"/><path d="M-18.4 2h36.8l-1.4 8h-34z" fill="${c}"/><path d="M-17 10h34l-1.3 8h-31.4z" fill="#f6ead2"/><path d="M-21-14h42v6h-42z" fill="#8a5a33"/><circle cx="-8" cy="-16" r="2" fill="#5a3a22"/><circle cx="6" cy="-17" r="2" fill="#5a3a22"/></g>`;
+function atlIcon(k,x){
+  if(k==="boisson")return `<g transform="translate(-20 -30)">${can(x).replace('<svg viewBox="0 0 40 60">','').replace('</svg>','')}</g>`;
+  if(k==="extras")return x.ic==="tira"?TIRA(x.col):ART.icon(x.ic);
+  return ART.icon(x.id);
+}
 
 /* =====================================================================
    HELPERS & STATE
@@ -1612,10 +1645,10 @@ function renderStatus(){const s=openState();$("#status").classList.toggle("close
    ===================================================================== */
 let A;
 const LID_OPEN=-.72;
-const atlReset=()=>{A={step:0,base:"pain",viande:null,crud:[],sauces:[],extras:[],qty:1,lid:LID_OPEN,closing:false}};atlReset();
+const atlReset=()=>{A={step:0,base:"sandwich",viande:null,crud:[],sauces:[],supps:[],boisson:null,extras:[],qty:1,lid:LID_OPEN,closing:false}};atlReset();
 let lidRaf;
 function syncLid(){
-  const to=A.closing&&A.base==="pain"?1:LID_OPEN;if(A.lid===to)return;
+  const to=A.closing&&atlHasLid()?1:LID_OPEN;if(A.lid===to)return;
   const from=A.lid,t0=performance.now(),dur=to>0?720:520;cancelAnimationFrame(lidRaf);
   const ease=t=>1-Math.pow(1-t,3);
   const tick=now=>{const t=Math.min(1,(now-t0)/dur);let v=from+(to-from)*ease(t);
@@ -1626,9 +1659,12 @@ function syncLid(){
   lidRaf=requestAnimationFrame(tick);
 }
 const fid=(k,id)=>ATL[k].find(x=>x.id===id);
-function atlPrice(){let p=A.viande?fid("viande",A.viande).price:0;p+=fid("base",A.base).price;A.extras.forEach(e=>p+=fid("extras",e).price);return p}
-function atlSel(){return{base:A.base,items:[A.viande,...A.crud,...A.extras].filter(Boolean),sauces:A.sauces}}
-function drawStage(fresh){$("#stageSvg").innerHTML=ART.scene(atlSel(),fresh,{y:150,lid:true});ART.setLid(A.lid);$("#livep").innerHTML=A.viande?fmt(atlPrice()*1):`<small>dès</small>${fmt(6.5)}`}
+const atlHasLid=()=>A.base==="sandwich"||A.base==="panini";
+/* prix du sandwich seul (la boisson et les extras sont des lignes à part) */
+function atlPrice(){let p=A.viande?fid("viande",A.viande).price:0;p+=fid("base",A.base).price;A.supps.forEach(e=>p+=fid("supps",e).price);return p}
+function atlTotal(){let p=atlPrice();if(A.boisson)p+=fid("boisson",A.boisson).price;A.extras.forEach(e=>p+=fid("extras",e).price);return p}
+function atlSel(){return{base:A.base,items:[A.viande,...A.crud,...A.supps].filter(Boolean),sauces:A.sauces}}
+function drawStage(fresh){$("#stageSvg").innerHTML=ART.scene(atlSel(),fresh,{y:150,lid:true});ART.setLid(A.lid);$("#livep").innerHTML=A.viande?fmt(atlTotal()):`<small>dès</small>${fmt(6.5)}`}
 function openAtelier(){
   $("#atl").classList.add("on");document.documentElement.style.overflow="hidden";
   ART.preload();drawStage();drawPanel();
@@ -1644,20 +1680,23 @@ function drawPanel(){
   if(st.k==="recap"){
     const v=fid("viande",A.viande);
     const line=(lab,val,stp)=>`<div class="rl"><span>${lab}</span><b>${val}</b><button data-st="${stp}">Modifier</button></div>`;
+    const b=fid("base",A.base),bo=A.boisson?fid("boisson",A.boisson):null,L=(k,arr)=>arr.map(x=>fid(k,x).label).join(", ");
     body=`<div class="recap-l">
-      ${line("Pain",fid("base",A.base).label+(A.base==="tortilla"?" (+1,50 €)":""),0)}
-      ${line("Viande",v?v.label:"—",1)}
-      ${line("Crudités",A.crud.length?A.crud.map(x=>fid("crud",x).label).join(", "):"Sans",2)}
-      ${line("Sauces",A.sauces.length?A.sauces.map(x=>fid("sauces",x).label).join(", "):"Sans",3)}
-      ${line("Petits plus",A.extras.length?A.extras.map(x=>fid("extras",x).label).join(", "):"Aucun",4)}</div>`;
-    foot=`<div class="atl-f"><div class="stepper"><button id="aqm" aria-label="Moins">${I.minus}</button><span id="aqv">${A.qty}</span><button id="aqp" aria-label="Plus">${I.plus}</button></div><button class="btn btn-or" id="atlAdd">Ajouter · ${fmt(atlPrice()*A.qty)}</button></div>`;
+      ${line("Pain",b.label+(b.price?` (+${fmt(b.price)})`:""),0)}
+      ${line("Viande",v?`${v.label} (${fmt(v.price)})`:"—",1)}
+      ${line("Crudités",A.crud.length?L("crud",A.crud):"Sans",2)}
+      ${line("Sauces",A.sauces.length?L("sauces",A.sauces):"Sans",3)}
+      ${line("Suppléments",A.supps.length?L("supps",A.supps):"Aucun",4)}
+      ${line("Boisson",bo?`${bo.label} (${fmt(bo.price)})`:"Aucune",5)}
+      ${line("Extra",A.extras.length?L("extras",A.extras):"Aucun",6)}</div>`;
+    foot=`<div class="atl-f"><div class="stepper"><button id="aqm" aria-label="Moins">${I.minus}</button><span id="aqv">${A.qty}</span><button id="aqp" aria-label="Plus">${I.plus}</button></div><button class="btn btn-or" id="atlAdd">Ajouter · ${fmt(atlTotal()*A.qty)}</button></div>`;
   }else{
     const list=ATL[st.k],sel=st.type==="single"?[A[st.k]]:A[st.k];
-    body=`<div class="opts" id="opts">${list.map(x=>{const on=sel.includes(x.id);const full=st.max&&!on&&A[st.k].length>=st.max;
-      return `<button class="oc${on?" sel":""}${full?" dis":""}" data-o="${x.id}"><span class="bub"><svg viewBox="-40 -40 80 80">${ART.icon(x.id)}</svg><span class="ck">${I.check}</span></span><span class="lb">${x.label}</span>${st.k==="viande"?`<span class="pp">${fmt(x.price)}</span>`:x.price?`<span class="pp">+${fmt(x.price)}</span>`:""}</button>`}).join("")}</div>`;
+    body=`<div class="opts${list.length>9?" many":""}" id="opts">${list.map(x=>{const on=sel.includes(x.id);const full=st.max&&!on&&A[st.k].length>=st.max;
+      return `<button class="oc${on?" sel":""}${full?" dis":""}" data-o="${x.id}"><span class="bub"><svg viewBox="-40 -40 80 80">${atlIcon(st.k,x)}</svg><span class="ck">${I.check}</span></span><span class="lb">${x.label}</span>${st.k==="viande"||st.k==="boisson"||st.k==="extras"?`<span class="pp">${fmt(x.price)}</span>`:x.price?`<span class="pp">+${fmt(x.price)}</span>`:""}</button>`}).join("")}</div>`;
     const ok=stepValid(st);
     foot=`<div class="atl-f">${A.step>0?`<button class="btn btn-light sm" id="atlPrev" aria-label="Étape précédente"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3L5 8l5 5"/></svg></button>`:""}
-      <button class="btn ${ok?"btn-dark":"btn-dark dis"}" id="atlNext">${ok?(A.step===n-2?"Voir ma création":"Continuer")+(A.viande?` · ${fmt(atlPrice())}`:""):"Choisis ta viande"}</button></div>`;
+      <button class="btn ${ok?"btn-dark":"btn-dark dis"}" id="atlNext">${ok?(A.step===n-2?"Voir ma création":(st.opt||st.k==="supps"||st.k==="extras")&&!(st.type==="single"?A[st.k]:A[st.k].length)?"Passer":"Continuer")+(A.viande?` · ${fmt(atlTotal())}`:""):"Choisis ta viande"}</button></div>`;
   }
   $("#atlPanel").innerHTML=`<div class="ph-h"><h2>${st.title}</h2><small>${st.sub||`Étape ${A.step+1}/${n}`}</small></div>${prog}${body}${foot}`;
   $("#atlPanel").querySelectorAll("[data-st]").forEach(b=>b.onclick=()=>{const i=+b.dataset.st;if(i<=A.step||ATL.steps.slice(0,i).every(stepValid)){A.step=i;drawPanel()}});
@@ -1666,18 +1705,19 @@ function drawPanel(){
   const nx=$("#atlNext");if(nx)nx.onclick=()=>{A.step++;drawPanel()};
   const pv=$("#atlPrev");if(pv)pv.onclick=()=>{A.step--;drawPanel()};
   if(st.k==="recap"){
-    const lbl=()=>{$("#aqv").textContent=A.qty;$("#atlAdd").textContent=`Ajouter · ${fmt(atlPrice()*A.qty)}`};
+    const lbl=()=>{$("#aqv").textContent=A.qty;$("#atlAdd").textContent=`Ajouter · ${fmt(atlTotal()*A.qty)}`};
     $("#aqm").onclick=()=>{if(A.qty>1){A.qty--;lbl()}};$("#aqp").onclick=()=>{A.qty++;lbl()};
     $("#atlAdd").onclick=()=>{if(A.closing)return;
-      if(A.base!=="pain"){addCreation();return}
+      if(!atlHasLid()){addCreation();return}
       A.closing=true;$("#atlAdd").classList.add("dis");$("#stageSvg").classList.add("closed");syncLid();
       setTimeout(addCreation,1150)};
   }
 }
 function pick(st,id,btn){
   const k=st.k;let adding;
-  if(st.type==="single"){adding=A[k]!==id;if(!adding)return;A[k]=id}
+  if(st.type==="single"){adding=A[k]!==id;if(!adding){if(!st.opt)return;A[k]=null}else A[k]=id}
   else{const on=A[k].includes(id);adding=!on;A[k]=on?A[k].filter(x=>x!==id):[...A[k],id]}
+  if(k==="boisson"||k==="extras"){const sc=$("#opts").scrollLeft;drawPanel();$("#opts")&&($("#opts").scrollLeft=sc);drawStage();if(navigator.vibrate)try{navigator.vibrate(8)}catch(e){}return}
   if(adding){fly(btn,id,()=>{drawStage(k==="base"?null:id);$("#stage").classList.remove("bump");void $("#stage").offsetWidth;$("#stage").classList.add("bump")})}
   else{const g=$(`#stageSvg [data-k="${id}"]`);if(g){g.classList.add("out");setTimeout(()=>drawStage(),230)}else drawStage()}
   const sc=$("#opts").scrollLeft;drawPanel();$("#opts")&&($("#opts").scrollLeft=sc);
@@ -1693,10 +1733,14 @@ function fly(btn,id,done){
   setTimeout(done,380);an.onfinish=()=>el.remove();
 }
 function addCreation(){
-  const v=fid("viande",A.viande);
-  const opts=[A.base==="tortilla"?"Tortilla":"",A.crud.length?A.crud.map(x=>fid("crud",x).label).join(", "):"sans crudités",A.sauces.map(x=>fid("sauces",x).label).join(", "),A.extras.map(x=>fid("extras",x).label).join(", ")].filter(Boolean).join(" · ");
-  S.cart.push({id:"atelier",name:`Sur mesure · ${v.label}`,opts,note:"",unit:atlPrice(),qty:A.qty,art:atlSel()});
-  update();toast(`${A.qty>1?A.qty+"× ":""}Ta création est dans le panier`);
+  const v=fid("viande",A.viande),b=fid("base",A.base),q=A.qty,L=(k,arr)=>arr.map(x=>fid(k,x).label).join(", ");
+  const opts=[b.label,A.crud.length?L("crud",A.crud):"sans crudités",L("sauces",A.sauces),A.supps.length?"+ "+L("supps",A.supps):""].filter(Boolean).join(" · ");
+  S.cart.push({id:"atelier",name:`Sur mesure · ${v.label}`,opts,note:"",unit:atlPrice(),qty:q,art:atlSel(),
+    atl:{base:A.base,viande:A.viande,crud:[...A.crud],sauces:[...A.sauces],supps:[...A.supps]}});
+  const add=(id,name,unit)=>{const l=S.cart.find(x=>x.id===id&&!x.note);if(l)l.qty+=q;else S.cart.push({id,name,opts:"",note:"",unit,qty:q})};
+  if(A.boisson){const d=fid("boisson",A.boisson);add("ab-"+d.id,d.label,d.price)}
+  A.extras.forEach(e=>{const x=fid("extras",e);add("ax-"+x.id,x.label,x.price)});
+  update();toast(`${q>1?q+"× ":""}Ta création est dans le panier`);
   atlReset();go("accueil");setTimeout(()=>{view="cart";drawCart();openSheet()},450);
 }
 
@@ -1715,8 +1759,9 @@ const bindClose=()=>sheet.querySelectorAll("[data-close]").forEach(b=>b.onclick=
 
 /* petite image à côté de chaque option (dessins de l'Atelier, canettes pour les softs) */
 const OPT_IC={"Poulet mariné":"marine","Poulet":"marine","Poulet pané":"pane","Viande":"viande","Merguez":"merguez","Boulette":"boulette","Poisson pané":"poisson","Mixte":"mixte",
-  "Salade":"salade","Tomate":"tomate","Oignon":"oignon","Carotte":"carotte","Fromage":"fromage","Feta":"feta","Œuf":"oeuf","Poivron":"poivron","Patate":"patate","Oignon frit":"oignonfrit","Olive":"olive","Croquette fromage":"croquette",
-  "Andalouse":"andalouse","Samouraï":"samourai","Algérienne":"algerienne","Américaine":"americaine","Mayonnaise":"mayo","Ketchup":"ketchup","Cocktail":"cocktail","Harissa":"harissa","Pain":"pain","Tortilla":"tortilla"};
+  "Salade":"salade","Tomate":"tomate","Oignon":"oignon","Maïs":"mais","Carotte":"carotte","Fromage":"fromage","Feta":"feta","Fêta":"feta","Œuf":"oeuf","Poivron":"poivron","Patate":"patate","Pomme de terre":"patate","Oignon frit":"oignonfrit","Olive":"olive","Croquette fromage":"croquette","Croquette de fromage":"croquette",
+  "Hamburger":"hamburger","Kefta":"kefta","Cordon bleu":"cordonbleu",
+  "Andalouse":"andalouse","Samouraï":"samourai","Algérienne":"algerienne","Américaine":"americaine","Mayonnaise":"mayo","Ketchup":"ketchup","Cocktail":"cocktail","Harissa":"harissa","Pili pili":"pilipili","Blanche":"blanche","Brasil":"brasil","Tartare":"tartare","Pain":"pain","Tortilla":"tortilla"};
 function optIcon(label){
   const d=DRINKS.find(x=>x.opt===label);if(d)return `<span class="oi oi-can">${can(d)}</span>`;
   const k=OPT_IC[label];return k?`<span class="oi"><svg viewBox="-40 -40 80 80">${ART.icon(k)}</svg></span>`:"";
@@ -1743,17 +1788,25 @@ function openItem(id){
     sheet.querySelectorAll("input[data-g]").forEach(inp=>inp.onchange=()=>{const g=it.groups.find(x=>x.id===inp.dataset.g);sel[g.id]=g.type==="single"?[inp.value]:(inp.checked?[...sel[g.id],inp.value]:sel[g.id].filter(v=>v!==inp.value));draw()});
     const lbl=()=>{const b=$("#addBtn");if(!b.classList.contains("dis"))b.textContent=`Ajouter · ${fmt(unitPrice(it,sel)*qty)}`;$("#qv").textContent=qty};
     $("#qm").onclick=()=>{if(qty>1){qty--;lbl()}};$("#qp").onclick=()=>{qty++;lbl()};
-    const ta=$("#toAtl");if(ta)ta.onclick=()=>{closeSheet();atlReset();A.viande=it.atl;A.step=2;go("atelier")};
+    const ta=$("#toAtl");if(ta)ta.onclick=()=>{closeSheet();atlReset();if(fid("viande",it.atl)){A.viande=it.atl;A.step=2}else A.step=1;go("atelier")};
     $("#addBtn").onclick=()=>{
-      const opts=(it.groups||[]).map(g=>{const v=sel[g.id]||[];if(g.id==="crud"){const sans=g.options.map(x=>x.label).filter(l=>!v.includes(l));return sans.length?(v.length?"sans "+sans.join(", ").toLowerCase():"sans crudités"):""}if(g.id==="format"&&v[0]==="Pain")return"";return v.join(", ")}).filter(Boolean).join(" · ");
+      const opts=(it.groups||[]).map(g=>{const v=sel[g.id]||[];if(g.id==="crud"){if(!v.length)return"sans crudités";const def=g.defaults||[],sans=def.filter(l=>!v.includes(l)),plus=v.filter(l=>!def.includes(l));return[sans.length?"sans "+sans.join(", ").toLowerCase():"",plus.length?"+ "+plus.join(", ").toLowerCase():""].filter(Boolean).join(" ")}if(g.id==="format"&&v[0]==="Pain")return"";return v.join(", ")}).filter(Boolean).join(" · ");
       const n=$("#iNote").value.trim();const same=S.cart.find(l=>l.id===it.id&&l.opts===opts&&l.note===n);
-      if(same)same.qty+=qty;else S.cart.push({id:it.id,name:it.name,opts,note:n,unit:unitPrice(it,sel),qty});
+      const sl=Object.fromEntries(Object.entries(sel).filter(([,v])=>v.length).map(([k,v])=>[k,[...v]]));
+      if(same)same.qty+=qty;else S.cart.push({id:it.id,name:it.name,opts,note:n,unit:unitPrice(it,sel),qty,sel:sl});
       closeSheet();update();toast(`${qty>1?qty+"× ":""}${it.name} ajouté`);
     };
   };
   draw();openSheet();
 }
 
+function lineThumb(l){
+  if(l.art)return `<svg viewBox="0 100 400 200">${ART.scene(l.art)}</svg>`;
+  const ab=/^ab-/.test(l.id)&&fid("boisson",l.id.slice(3)),ax=/^ax-/.test(l.id)&&fid("extras",l.id.slice(3));
+  if(ab)return `<span class="th-ic">${can(ab)}</span>`;
+  if(ax)return `<span class="th-ic"><svg viewBox="-40 -40 80 80">${atlIcon("extras",ax)}</svg></span>`;
+  return `<img src="${imgT(l.id)}" alt="">`;
+}
 function modeCardHTML(){
   const pct=Math.round(CONFIG.staffDiscount*100);
   return `<div class="mc-title">Comment tu récupères ta commande ?</div><section class="modecard" aria-label="Mode de commande">
@@ -1765,7 +1818,7 @@ function drawCart(){
   const sc=sheet.querySelector(".sb")?.scrollTop||0;
   const t=totals(),liv=S.mode==="livraison",min=liv&&t.sub<CONFIG.delivery.minOrder&&S.cart.length;
   sheet.innerHTML=head("Ton panier",S.cart.length?`${t.count} article${t.count>1?"s":""}`:"")+`<div class="sb">
-    ${S.cart.length?S.cart.map((l,i)=>`<div class="cl"><span class="th">${l.art?`<svg viewBox="0 100 400 200">${ART.scene(l.art)}</svg>`:`<img src="${imgT(l.id)}" alt="">`}</span><div class="d"><b>${esc(l.name)}</b>${l.opts?`<small>${esc(l.opts)}</small>`:""}${l.note?`<small>« ${esc(l.note)} »</small>`:""}<div class="p">${fmt(l.unit*l.qty)}</div></div>
+    ${S.cart.length?S.cart.map((l,i)=>`<div class="cl"><span class="th">${lineThumb(l)}</span><div class="d"><b>${esc(l.name)}</b>${l.opts?`<small>${esc(l.opts)}</small>`:""}${l.note?`<small>« ${esc(l.note)} »</small>`:""}<div class="p">${fmt(l.unit*l.qty)}</div></div>
       <div class="qs"><button data-dec="${i}" aria-label="Retirer">${l.qty===1?I.x:I.minus}</button><span>${l.qty}</span><button data-inc="${i}" aria-label="Ajouter">${I.plus}</button></div></div>`).join("")
       :`<div class="empty"><svg viewBox="0 0 400 400">${ART.scene({base:"pain",items:[],sauces:[]})}</svg>Ton panier est vide.<br><span style="font-size:13.5px">Un petit sandwich ?</span></div>`}
     ${S.cart.length?modeCardHTML():""}
@@ -1811,7 +1864,7 @@ function drinkUpHTML(){
     <div class="du-l">${DRINKS.map((d,i)=>{const q=drinkLine(d)?.qty||0;return `<div class="du${q?" on":""}"><button class="du-b" data-dk="${i}" aria-label="Ajouter ${d.w?"Eau "+d.opt.toLowerCase():d.opt}">${can(d)}${q?`<span class="q">${q}</span>`:`<span class="p">${I.plus}</span>`}</button><span class="du-n">${d.w?"Eau "+d.opt.toLowerCase():d.opt}</span>${q?`<button class="du-m" data-dm="${i}" aria-label="Retirer">${I.minus}</button>`:""}</div>`}).join("")}</div></div>`;
 }
 function addDrink(i,delta){const d=DRINKS[i],it=ITEMS[d.id],l=drinkLine(d);
-  if(l){l.qty+=delta;if(l.qty<=0)S.cart.splice(S.cart.indexOf(l),1)}else if(delta>0)S.cart.push({id:d.id,name:it.name,opts:d.opt,note:"",unit:it.price,qty:1});
+  if(l){l.qty+=delta;if(l.qty<=0)S.cart.splice(S.cart.indexOf(l),1)}else if(delta>0)S.cart.push({id:d.id,name:it.name,opts:d.opt,note:"",unit:it.price,qty:1,sel:{[it.groups[0].id]:[d.opt]}});
   update()}
 function openCheckout(){
   if(!canCheckout())return;view="co";co.drink=!S.cart.some(l=>/^b\d/.test(l.id)||l.id==="m1");const D=days();co.d=Math.max(0,D.findIndex(d=>slots(d).length));co.s=null;
@@ -1856,14 +1909,16 @@ async function send(e,D){
   try{localStorage.setItem("menzili-client",JSON.stringify({name,tel,svc,loc}))}catch(err){}
   const t=totals(),day=D[co.d],when=`${day.label} · ${co.s==="ASAP"?"dès que possible":co.s}`;
   const dd=new Date();dd.setDate(dd.getDate()+day.off);const iso=`${dd.getFullYear()}-${String(dd.getMonth()+1).padStart(2,"0")}-${String(dd.getDate()).padStart(2,"0")}`;
-  const sent=S.cart.map(l=>({id:l.id,name:l.name,opts:l.opts||"",note:l.note||"",unit:l.unit,qty:l.qty,...(l.art?{art:l.art}:{})}));
+  const sent=S.cart.map(l=>({id:l.id,name:l.name,opts:l.opts||"",note:l.note||"",unit:l.unit,qty:l.qty,...(l.art?{art:l.art}:{}),...(l.atl?{atl:l.atl}:{}),...(l.sel?{sel:l.sel}:{})}));
   let res=null,err=null;
   try{({data:res,error:err}=await ACC.sb.rpc("place_order",{p:{name,phone:tel,mode:S.mode,day:iso,slot:co.s,when,service:liv?svc:null,location:liv?loc:null,note,staff:!!S.staff,items:sent,subtotal:t.sub,discount:t.disc,total:t.total}}))}catch(x){err=x}
   if(err||!res||!res.track){delete btn.dataset.busy;btn.classList.remove("dis");btn.textContent=`Envoyer la commande · ${fmt(t.total)}`;
-    const m=String((err&&err.message)||"");toast(/trop de commandes/.test(m)?"Trop de commandes d'affilée, réessaie dans quelques minutes":`Envoi impossible. Réessaie ou appelle le ${CONFIG.phoneDisplay}`,false);console.warn(err);return}
-  const rec={num:res.num,ts:Date.now(),when,mode:S.mode,total:t.total,items:sent,track:res.track};
+    const m=String((err&&err.message)||"");
+    toast(/trop de commandes/.test(m)?"Trop de commandes d'affilée, réessaie dans quelques minutes":/clôturées/.test(m)?`Livraisons du jour clôturées (avant ${CONFIG.delivery.cutoff}) : choisis un autre jour`:/minimum/.test(m)?`Livraison dès ${fmt(CONFIG.delivery.minOrder)}`:/service/.test(m)?"Indique ton service à Saint-Pierre":/prénom|téléphone/.test(m)?"Vérifie ton prénom et ton numéro":`Envoi impossible. Réessaie ou appelle le ${CONFIG.phoneDisplay}`,false);console.warn(err);return}
+  const tot=res.total!=null&&isFinite(+res.total)?+res.total:t.total;
+  const rec={num:res.num,ts:Date.now(),when,mode:S.mode,total:tot,items:sent,track:res.track};
   try{const H=JSON.parse(localStorage.getItem("menzili-orders")||"[]");H.unshift(rec);localStorage.setItem("menzili-orders",JSON.stringify(H.slice(0,20)))}catch(x){}
-  saveTrack({num:res.num,track:res.track,ts:Date.now(),when,mode:S.mode,total:t.total});
+  saveTrack({num:res.num,track:res.track,ts:Date.now(),when,mode:S.mode,total:tot});
   accSaveOrder(rec);
   S.cart=[];update();
   openTrack(res.track,true);
@@ -1999,7 +2054,7 @@ async function accInit(){
   const c=CONFIG.account;
   if(!(c.supabaseUrl&&c.supabaseAnonKey)&&!window.__SUPA_MOCK)return;
   try{
-    const sb=window.__SUPA_MOCK||(await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm")).createClient(c.supabaseUrl,c.supabaseAnonKey,{auth:{persistSession:true,storageKey:"menzili-auth",detectSessionInUrl:true}});
+    const sb=window.__SUPA_MOCK||(await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm")).createClient(c.supabaseUrl,c.supabaseAnonKey,{auth:{persistSession:true,storageKey:"menzili-auth",detectSessionInUrl:true}});
     ACC.sb=sb;
     try{const st=window.__SUPA_MOCK?window.__SUPA_MOCK.settings:await (await fetch(c.supabaseUrl+"/auth/v1/settings",{headers:{apikey:c.supabaseAnonKey}})).json();
       const x=(st&&st.external)||{};ACC.prov={email:x.email!==false,phone:!!x.phone,google:!!x.google,apple:!!x.apple}}catch(e){}

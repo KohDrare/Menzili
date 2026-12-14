@@ -2,6 +2,8 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://uhydikiumxveesktvfps.supabase.co wss://uhydikiumxveesktvfps.supabase.co https://cdn.jsdelivr.net; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#161514">
@@ -137,6 +139,10 @@ h1{font-size:28px;font-weight:850;letter-spacing:-.035em;line-height:1.05}
 .oc-it .o{display:block;font-size:12.5px;color:var(--mute);line-height:1.35}
 .oc-it .nt{display:block;font-size:13px;color:#f2b33a;font-weight:700}
 .oc-note{margin-top:8px;background:#f2b33a1f;color:#f2c96a;border-radius:10px;padding:8px 10px;font-size:13.5px}
+.oc-warn{margin-top:8px;background:#e5484d26;color:#ff9b9e;border:1px solid #e5484d66;border-radius:10px;padding:8px 10px;font-size:13px;font-weight:600}
+.netbar{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top));transform:translate(-50%,-160%);z-index:90;max-width:92vw;background:#e5484d;color:#fff;font:600 14px/1.3 system-ui,sans-serif;padding:11px 16px;border-radius:14px;box-shadow:0 10px 30px #0006;transition:transform .35s cubic-bezier(.34,1.4,.64,1);display:flex;gap:10px;align-items:center}
+.netbar.show{transform:translate(-50%,0)}
+.netbar button{background:#fff;color:#b42318;border:0;border-radius:9px;padding:6px 10px;font:700 13px system-ui,sans-serif}
 .oc-f{display:flex;align-items:center;gap:8px;margin-top:12px}
 .oc-f .tt{font-weight:850;font-size:17px;margin-right:auto}
 .oc-f .tt small{display:block;font-weight:600;font-size:11.5px;color:var(--mute)}
@@ -182,7 +188,7 @@ let tt; function toast(m, bad) { const t = $("#toast"); t.textContent = m; t.cla
 const buzz = p => { try { navigator.vibrate && navigator.vibrate(p) } catch (e) {} };
 const errMsg = e => { const m = (e && (e.message || e.error_description)) || ""; return /expir|inconnu/i.test(m) ? "QR expiré ou inconnu : demande au client de rouvrir son QR" : /assez/.test(m) ? "Pas assez de points" : /personnel/.test(m) ? "Compte non autorisé" : /tard/.test(m) ? "Trop tard pour annuler (15 min)" : "Erreur, réessaie" };
 
-const sb = window.__SUPA_MOCK || (await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm")).createClient(CFG.supabaseUrl, CFG.supabaseAnonKey, { auth: { persistSession: true, storageKey: "menzili-auth" } });
+const sb = window.__SUPA_MOCK || (await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm")).createClient(CFG.supabaseUrl, CFG.supabaseAnonKey, { auth: { persistSession: true, storageKey: "menzili-auth" } });
 const S = { user: null, team: false, tab: "orders", login: { step: "email", email: "" }, token: null, client: null, busy: false };
 
 /* ---------------- en-tête ---------------- */
@@ -349,9 +355,25 @@ function alertNew(o) {
 }
 function titleBadge() { const n = O.list.filter(o => o.status === "new").length; document.title = (n ? `(${n}) ` : "") + "Menzïli — Espace personnel" }
 
+/* Bandeau rouge si l'écran ne reçoit plus les commandes (internet coupé, session expirée…) */
+function netBar(msg) {
+  let el = $("#netbar");
+  if (!el) { el = document.createElement("div"); el.id = "netbar"; el.className = "netbar"; document.body.appendChild(el) }
+  if (!msg) { el.classList.remove("show"); return }
+  el.innerHTML = `<span>⚠ ${esc(msg)}</span><button id="netRe">Recharger</button>`; el.classList.add("show");
+  $("#netRe").onclick = () => location.reload();
+}
+let netFails = 0;
 async function loadOrders(silent) {
-  const { data, error } = await sb.rpc("team_orders");
-  if (error) { if (!silent) toast("Impossible de charger les commandes", 1); return }
+  let data = null, error = null;
+  try { ({ data, error } = await sb.rpc("team_orders")) } catch (e) { error = e }
+  if (error) {
+    netFails++;
+    const m = String(error.message || "");
+    if (/personnel|JWT|jwt|auth/i.test(m)) netBar("Session expirée : les commandes ne s'actualisent plus. Reconnecte-toi.");
+    else if (netFails >= 2 || !navigator.onLine) netBar("Connexion perdue : les nouvelles commandes n'arrivent plus.");
+    if (!silent) toast("Impossible de charger les commandes", 1); return }
+  netFails = 0; netBar(null);
   const before = O.loaded ? new Set(O.list.map(o => o.id)) : null;
   O.list = data || []; O.loaded = true;
   if (before) O.list.filter(o => !before.has(o.id) && o.status === "new").forEach(alertNew);
@@ -366,7 +388,7 @@ function startRealtime() {
       if (i < 0) { O.list.push(r); if (pl.eventType === "INSERT" && r.status === "new") { alertNew(r); O.flash = r.id } }
       else O.list[i] = r;
       titleBadge(); if (S.tab === "orders") viewOrders(); else bindTopTabsOnly();
-    }).subscribe();
+    }).subscribe(st => { if (st === "SUBSCRIBED") loadOrders(true); else if (st === "CHANNEL_ERROR" || st === "TIMED_OUT") loadOrders(true) });
   } catch (e) { console.warn(e) }
 }
 function bindTopTabsOnly() { const t = document.querySelector(".tabs"); if (t) { t.outerHTML = tabs(); bindTop() } }
@@ -381,6 +403,7 @@ function cardHTML(o) {
     <div class="oc-who"><b>${esc(o.name)}</b><a href="tel:${esc(o.phone)}">${esc(o.phone)}</a></div>
     <div class="oc-it">${it.map(l => `<div><span class="q">${+l.qty}×</span><span><b>${esc(l.name)}</b>${l.opts ? `<span class="o">${esc(l.opts)}</span>` : ""}${l.note ? `<span class="nt">« ${esc(l.note)} »</span>` : ""}</span></div>`).join("")}</div>
     ${o.note ? `<div class="oc-note">📝 ${esc(o.note)}</div>` : ""}
+    ${o.check_note ? `<div class="oc-warn">⚠ ${esc(o.check_note)}</div>` : ""}
     <div class="oc-f"><span class="tt">${money(o.total)}<small>à payer ${liv ? "à la livraison" : "au retrait"}</small></span>
       ${nx ? `<button class="go" data-go="${o.id}" data-to="${nx[0]}">${nx[1] || doneLbl}</button>` : ""}
       ${o.status !== "done" && o.status !== "cancelled" ? `<button class="mo" data-more="${o.id}" aria-label="Plus d'actions">⋯</button>` : `<button class="mo" data-more="${o.id}" aria-label="Plus d'actions">↺</button>`}</div>
@@ -430,6 +453,8 @@ function render() {
   if (!O.loaded && !O.loading) { O.loading = true; loadOrders(true); startRealtime(); setInterval(() => loadOrders(true), 20000); setInterval(() => { if (S.tab === "orders" && !O.open && !document.querySelector("input:focus")) viewOrders() }, 60000) }
   return S.tab === "scan" ? viewScan() : viewOrders();
 }
+addEventListener("offline", () => { if (S.team) netBar("Pas d'internet : les nouvelles commandes n'arrivent plus.") });
+addEventListener("online", () => { if (S.team) loadOrders(true) });
 document.addEventListener("visibilitychange", () => { if (document.hidden) stopCam(); else { if (S.team) loadOrders(true); if (S.team && $("#cam") && !stream) viewScan() } });
 const { data } = await sb.auth.getSession();
 await setUser(data?.session?.user || null);

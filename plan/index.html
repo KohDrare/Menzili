@@ -190,7 +190,7 @@ code{font-family:"JetBrains Mono",monospace;font-size:13px;background:#ffffff0d;
 
 <aside id="aside">
   <div class="brand">Menzï<em>li</em></div>
-  <div class="brand-sub mono">Plan de visibilité · Nov 2026</div>
+  <div class="brand-sub mono">Plan de lancement · mis à jour le 14 déc. 2026</div>
   <div class="legend">
     <span><i class="dot" style="background:var(--c-diag)"></i>Diagnostic</span>
     <span><i class="dot" style="background:var(--c-google)"></i>Google & annuaires</span>
@@ -201,6 +201,7 @@ code{font-family:"JetBrains Mono",monospace;font-size:13px;background:#ffffff0d;
     <span><i class="dot" style="background:var(--c-notes)"></i>Notes</span>
   </div>
   <nav>
+    <a href="#lancement" style="border-color:var(--c-site)"><span class="n">00</span>Lancement du site</a>
     <a href="#diagnostic" style="border-color:var(--c-diag)"><span class="n">01</span>Diagnostic</a>
     <a href="#strategie" style="border-color:var(--c-diag)"><span class="n">02</span>Positionnement</a>
     <a href="#google" style="border-color:var(--c-google)"><span class="n">03</span>Google Maps</a>
@@ -226,15 +227,52 @@ code{font-family:"JetBrains Mono",monospace;font-size:13px;background:#ffffff0d;
 <header class="hero">
   <div class="eyebrow">Dossier stratégique · Communication & visibilité</div>
   <h1>Faire de Menzïli <em>le</em> snack<br>qu'on trouve en premier.</h1>
-  <p class="lede">Un snack sandwichs de la Rue Haute, à deux pas de l'hôpital Saint-Pierre, que ses clients adorent — mais que presque personne d'autre ne peut trouver en ligne. Ce plan liste tous les canaux utiles, dans l'ordre où ils rapportent le plus.</p>
+  <p class="lede">Un snack sandwichs de la Rue Haute, à deux pas de l'hôpital Saint-Pierre, que ses clients adorent. Le site de commande est prêt : il reste quelques réglages pour l'ouvrir au public, puis à le faire connaître. Ce plan dit quoi faire, et dans quel ordre.</p>
   <div class="stats">
     <div class="stat good"><b>4,8★</b><span>sur 58 avis Google</span></div>
-    <div class="stat bad"><b>Non</b><span>fiche Google revendiquée</span></div>
-    <div class="stat bad"><b>0</b><span>site web</span></div>
+    <div class="stat good"><b>Prêt</b><span>site + commande en ligne</span></div>
+    <div class="stat bad"><b>13</b><span>réglages avant l'ouverture</span></div>
+    <div class="stat bad"><b>À faire</b><span>fiche Google revendiquée</span></div>
     <div class="stat bad"><b>19</b><span>photos sur la fiche</span></div>
     <div class="stat bad"><b>?</b><span>réseaux sociaux trouvés</span></div>
   </div>
 </header>
+
+<!-- 00 -->
+<section id="lancement">
+  <div class="sec-head">
+    <div class="eyebrow"><i class="dot" style="background:var(--c-site)"></i>00 · Lancement du site</div>
+    <h2>Le site est <em>prêt</em>.</h2>
+    <p class="subtitle">Techniquement, tout fonctionne et a été testé. Avant de l'annoncer au public, il reste des réglages : certains techniques (Arthur), d'autres que seul le patron peut donner.</p>
+  </div>
+  <div class="grid">
+    <div class="card"><span class="tag t-free">En place</span><h4>Commande en ligne</h4><p>À emporter à l'heure choisie, ou livré à son service à Saint-Pierre (commande avant 10:30, −10 % personnel). Le client suit sa commande en direct sur son téléphone, avec ou sans compte.</p></div>
+    <div class="card"><span class="tag t-free">En place</span><h4>L'Atelier</h4><p>Le sandwich sur mesure, selon la liste du patron : 4 pains, 8 viandes, crudités, 11 sauces, suppléments, boisson et extra.</p></div>
+    <div class="card"><span class="tag t-free">En place</span><h4>Espace personnel</h4><p>Sur <code>/staff/</code>, les commandes arrivent en direct avec une sonnerie. On les passe en « En préparation », puis « Prête », puis « Remise ». On y scanne aussi le QR des clients pour leurs points.</p></div>
+    <div class="card"><span class="tag t-free">En place</span><h4>Comptes & points</h4><p>Connexion avec Google ou par e-mail, historique des commandes, « Recommander » en un geste, et des points de fidélité (QR scanné au comptoir).</p></div>
+    <div class="card"><span class="tag t-free">En place</span><h4>Sécurité</h4><p>Le serveur vérifie lui-même les prix (un panier trafiqué est corrigé et signalé), avec un anti-spam et des données clients protégées. Revue complète faite le 14 décembre.</p></div>
+    <div class="card"><span class="tag t-bonus">Bonus</span><h4>Thèmes</h4><p>Classique ou « Liquid Glass », en clair, sombre ou automatique, au choix du client dans son profil.</p></div>
+  </div>
+  <div class="callout danger"><b class="t">Bloquant avant d'ouvrir au public</b>Les horaires sont encore provisoires (11:00–18:00, lundi à samedi). Les mentions légales et le tableau des allergènes sont vides, alors qu'ils sont obligatoires. Et sans envoi d'e-mails configuré, Supabase n'envoie que 2 codes de connexion par heure : le personnel risque de ne pas pouvoir se connecter.</div>
+  <div class="phase"><h3>Checklist de lancement</h3><span class="count mono" data-count="l0"></span></div>
+  <ul class="check" data-group="l0">
+    <li><input type="checkbox" id="l1"><span>Exécuter <code>catalogue.sql</code> puis <code>securite.sql</code> dans le projet Supabase Menzïli<span class="who">ARTHUR</span></span></li>
+    <li><input type="checkbox" id="l2"><span>Configurer l'envoi d'e-mails de connexion (SMTP gratuit : Brevo ou Resend)<span class="who">ARTHUR</span></span></li>
+    <li><input type="checkbox" id="l3"><span>Ajouter chaque membre du personnel à la liste « team » (après une première connexion)<span class="who">ARTHUR</span></span></li>
+    <li><input type="checkbox" id="l4"><span>Horaires définitifs, jours de fermeture et horaires des fêtes<span class="who">PATRON</span></span></li>
+    <li><input type="checkbox" id="l5"><span>Mentions légales : nom de l'exploitant, forme juridique, n° BCE, e-mail de contact<span class="who">PATRON</span></span></li>
+    <li><input type="checkbox" id="l6"><span>Tableau des allergènes par produit (obligatoire)<span class="who">PATRON</span></span></li>
+    <li><input type="checkbox" id="l7"><span>Valider prix et offres : offre de réouverture à 11 €, prix du Tiramisu Bueno, « Tortilla » en supplément, 2 sauces max, café/thé sur la carte<span class="who">PATRON</span></span></li>
+    <li><input type="checkbox" id="l8"><span>Une tablette ou un téléphone au comptoir, ouvert sur <code>/staff/</code>, son activé et écran qui ne se met pas en veille<span class="who">PATRON</span></span></li>
+    <li><input type="checkbox" id="l9"><span>Test en conditions réelles : 3 à 5 commandes test (à emporter + livraison), du téléphone jusqu'au comptoir, puis les annuler<span class="who">ARTHUR + PATRON</span></span></li>
+    <li><input type="checkbox" id="l10"><span>Remplacer les photos d'illustration par de vraies photos des plats<span class="who">ARTHUR</span></span></li>
+    <li><input type="checkbox" id="l11"><span>Domaine <code>menzili.be</code> relié au site (+ adresses à mettre à jour dans Supabase et Google)<span class="who">ARTHUR</span></span></li>
+    <li><input type="checkbox" id="l12"><span>Liens Instagram / TikTok / Facebook + lien « Laisser un avis Google » dans la config du site<span class="who">ARTHUR</span></span></li>
+    <li><input type="checkbox" id="l13"><span>Mettre le lien du site partout : fiche Google, Instagram, statut WhatsApp, QR en vitrine<span class="who">ARTHUR</span></span></li>
+  </ul>
+  <div class="callout info"><b class="t">À chaque changement de prix</b>Le serveur vérifie les prix grâce à un catalogue. Après chaque modification sur le site : <code>node tools/gen-catalog.mjs</code>, puis exécuter <code>supabase/catalogue.sql</code> dans Supabase. Si on oublie, les commandes passent quand même, mais le comptoir voit « Catalogue à mettre à jour ».</div>
+  <div class="callout tip"><b class="t">En réflexion : les commandes avec l'hôpital</b>Aller plus loin que la livraison individuelle : commandes groupées par service, plateaux pour les réunions et les fins d'année, peut-être une facture mensuelle. Il faut d'abord savoir qui commande, qui paie, et si le patron a un contact à Saint-Pierre (voir la section 10).</div>
+</section>
 
 <!-- 01 -->
 <section id="diagnostic">
@@ -383,29 +421,16 @@ code{font-family:"JetBrains Mono",monospace;font-size:13px;background:#ffffff0d;
 <section id="site">
   <div class="sec-head">
     <div class="eyebrow"><i class="dot" style="background:var(--c-site)"></i>07 · Site web</div>
-    <h2>Une page, <em>pas plus</em>.</h2>
-    <p class="subtitle">Un snack n'a pas besoin d'un gros site : il a besoin d'une page rapide qui répond à 4 questions — quoi, combien, où, quand.</p>
+    <h2>Un site qui <em>vend</em>.</h2>
+    <p class="subtitle">Le site existe et prend des commandes (voir section 00). La suite : lui donner envie, et le rendre facile à trouver.</p>
   </div>
   <div class="grid">
-    <div class="card"><h4>Contenu de la page</h4>
-      <ul class="list">
-        <li>Hero : grosse photo du sandwich star + phrase de positionnement</li>
-        <li>Boutons : Appeler · Itinéraire · Commander (WhatsApp / livraison)</li>
-        <li>Menu avec prix (version texte, pas une image : Google la lit)</li>
-        <li>Horaires + carte</li>
-        <li>3-4 avis Google mis en avant</li>
-        <li>Galerie Instagram / photos</li>
-      </ul></div>
-    <div class="card"><h4>Côté technique (pour toi)</h4>
-      <ul class="list">
-        <li>Domaine <code>menzili.be</code> (vérifier qu'il est libre) — quelques euros/an</li>
-        <li>Page statique HTML hébergée gratuitement (GitHub Pages, Netlify, Cloudflare Pages)</li>
-        <li>Données structurées <code>schema.org/Restaurant</code> (adresse, horaires, menu) pour Google</li>
-        <li>Mobile d'abord, chargement en moins de 2 s</li>
-        <li>Lien du site dans Google, Instagram, TikTok, Facebook</li>
-      </ul></div>
+    <div class="card"><span class="tag t-must">Must</span><h4>Vraies photos</h4><p>C'est ce qui change le plus la conversion. Les photos de stock font perdre la confiance. À prendre : un sandwich coupé en deux bien garni, le grill, les patates, la sauce qu'on verse, la devanture.</p></div>
+    <div class="card"><span class="tag t-high">Haute</span><h4>Nouvelle présentation « donne faim »</h4><p>Le prototype est prêt sur <code>/concept/</code> : grosse photo avec de la vapeur animée, descriptions qui donnent envie, avis clients, ancrage dans les Marolles. À appliquer au vrai site une fois les vraies photos prises.</p></div>
+    <div class="card"><span class="tag t-high">Haute</span><h4>Édition des fêtes</h4><p>Elle s'active toute seule du 1er décembre au 6 janvier : sandwich des fêtes, calendrier de l'Avent, plateaux pour les drinks de service, carte cadeau. Tout est à valider avec le patron, et vite, parce que la période est déjà lancée.</p></div>
+    <div class="card"><span class="tag t-bonus">Bonus</span><h4>Être trouvé sur Google</h4><p>Données structurées <code>schema.org/Restaurant</code> (adresse, horaires, menu), domaine <code>menzili.be</code>, et le lien du site sur la fiche Google.</p></div>
   </div>
-  <div class="callout tip"><b class="t">Bonus : le QR menu</b>La même page sert de menu digital : QR code sur la vitrine et le chevalet → les passants voient le menu même quand c'est fermé.</div>
+  <div class="callout tip"><b class="t">Le QR en vitrine</b>Un QR « Commande ici » sur la vitrine et au comptoir : les passants voient la carte même quand c'est fermé, et pré-commandent pour le lendemain.</div>
 </section>
 
 <!-- 08 -->
@@ -415,6 +440,7 @@ code{font-family:"JetBrains Mono",monospace;font-size:13px;background:#ffffff0d;
     <h2>Aussi <em>des vitrines</em>.</h2>
     <p class="subtitle">La fiche Google affiche déjà un bouton « Commander » : vérifie avec le patron sur quelle plateforme il est.</p>
   </div>
+  <div class="callout tip"><b class="t">On a déjà notre propre livraison</b>Pour Saint-Pierre, la livraison passe par le site, sans commission. Les plateformes servent surtout à se faire découvrir par des gens qui ne passent jamais Rue Haute.</div>
   <table>
     <tr><th>Plateforme</th><th>Intérêt</th><th>Attention</th></tr>
     <tr><td>Uber Eats</td><td>Très utilisée à Bruxelles, découverte par des gens qui ne passent jamais Rue Haute</td><td>Commission élevée → prix un peu plus hauts sur l'app</td></tr>
@@ -433,7 +459,8 @@ code{font-family:"JetBrains Mono",monospace;font-size:13px;background:#ffffff0d;
   </div>
   <div class="grid">
     <div class="card"><span class="tag t-must">Must</span><h4>Offre Saint-Pierre</h4><p>Petite réduction ou boisson offerte sur présentation du badge hôpital. Proposer des commandes groupées pour les services. Demander à l'hôpital si on peut déposer des flyers en salle de pause.</p></div>
-    <div class="card"><span class="tag t-must">Must</span><h4>Carte de fidélité</h4><p>Version papier à tampons (10e sandwich offert) ou digitale. Les habitués existent déjà : il faut juste les récompenser.</p></div>
+    <div class="card"><span class="tag t-must">Must</span><h4>Points de fidélité</h4><p>Déjà sur le site : 1 point par euro, un soft offert à 50 points, un sandwich à 100. Reste à le faire savoir avec une affiche au comptoir (« Scanne ton QR ») et une phrase dite à chaque client.</p></div>
+    <div class="card"><span class="tag t-high">Haute</span><h4>Fêtes de fin d'année</h4><p>Plateaux de mini-sandwichs pour les drinks de service à Saint-Pierre, calendrier de l'Avent sur le site, carte cadeau. À lancer tout de suite ou à garder pour l'an prochain.</p></div>
     <div class="card"><span class="tag t-high">Haute</span><h4>Vitrine & chevalet</h4><p>Chevalet sur le trottoir avec le sandwich du jour, QR menu, QR avis Google, logos Instagram/TikTok sur la vitrine.</p></div>
     <div class="card"><span class="tag t-high">Haute</span><h4>Micro-influenceurs food</h4><p>Inviter 3-5 comptes food bruxellois (5k-50k abonnés) à manger gratuitement. Plus authentique et bien moins cher que les gros comptes.</p></div>
     <div class="card"><span class="tag t-bonus">Bonus</span><h4>Commerces voisins</h4><p>Échange de flyers avec les boutiques des Marolles, présence dans les groupes Facebook du quartier.</p></div>
@@ -450,15 +477,19 @@ code{font-family:"JetBrains Mono",monospace;font-size:13px;background:#ffffff0d;
   </div>
   <ul class="check" data-group="patron">
     <li><input type="checkbox" id="q1"><span>Qui a accès au compte Google du commerce ? Peut-on revendiquer la fiche à son nom ?</span></li>
-    <li><input type="checkbox" id="q2"><span>Menu complet avec prix actuels, et les 3 best-sellers</span></li>
+    <li><input type="checkbox" id="q4"><span>Horaires exacts, jours de fermeture, congés, et horaires des 24, 25 et 31 décembre et du 1er janvier</span></li>
+    <li><input type="checkbox" id="q12"><span>Infos légales : nom de l'exploitant ou de la société, forme juridique, n° BCE, e-mail de contact</span></li>
+    <li><input type="checkbox" id="q13"><span>Allergènes de chaque produit et de chaque sauce</span></li>
+    <li><input type="checkbox" id="q14"><span>Prix restants : Tiramisu Bueno, « Tortilla » en supplément, café et thé à garder sur la carte ?</span></li>
+    <li><input type="checkbox" id="q15"><span>Offre de réouverture (11 € au lieu de 12 €) : on la garde ? jusqu'à quand ?</span></li>
+    <li><input type="checkbox" id="q9"><span>Qui gère l'espace commandes au comptoir ? Qui livre à Saint-Pierre ?</span></li>
+    <li><input type="checkbox" id="q16"><span>Fêtes : sandwich des fêtes, surprises du calendrier, plateaux (tailles, prix), carte cadeau ?</span></li>
+    <li><input type="checkbox" id="q17"><span>Hôpital : a-t-il un contact à Saint-Pierre ? Commandes groupées par service ? Qui paierait ?</span></li>
     <li><input type="checkbox" id="q3"><span>Halal ? Options végétariennes ? (catégories et annuaires)</span></li>
-    <li><input type="checkbox" id="q4"><span>Horaires exacts + jours de fermeture + congés prévus</span></li>
-    <li><input type="checkbox" id="q5"><span>Déjà sur Uber Eats / Deliveroo / Takeaway ? Que fait le bouton « Commander » ?</span></li>
+    <li><input type="checkbox" id="q5"><span>Déjà sur Uber Eats / Deliveroo / Takeaway ? Que fait le bouton « Commander » de la fiche Google ?</span></li>
     <li><input type="checkbox" id="q6"><span>Origine et sens du nom « Menzïli » (storytelling)</span></li>
     <li><input type="checkbox" id="q7"><span>Accepte-t-il d'apparaître en vidéo ? Le personnel ?</span></li>
     <li><input type="checkbox" id="q8"><span>Budget mensuel (impression, domaine, éventuelle pub, repas offerts aux influenceurs)</span></li>
-    <li><input type="checkbox" id="q9"><span>Qui répond aux messages / commandes WhatsApp au quotidien ?</span></li>
-    <li><input type="checkbox" id="q10"><span>Logo existant ? Couleurs ? Photos déjà faites ?</span></li>
   </ul>
 </section>
 
@@ -467,7 +498,7 @@ code{font-family:"JetBrains Mono",monospace;font-size:13px;background:#ffffff0d;
   <div class="sec-head">
     <div class="eyebrow"><i class="dot" style="background:var(--c-plan)"></i>11 · Roadmap 90 jours</div>
     <h2>Dans le bon <em>ordre</em>.</h2>
-    <p class="subtitle">Coche au fur et à mesure — l'avancement est enregistré dans ce navigateur.</p>
+    <p class="subtitle">Coche au fur et à mesure : l'avancement est enregistré dans ce navigateur. La checklist de lancement (section 00) passe avant tout le reste.</p>
   </div>
 
   <div class="mega-bar">
@@ -476,9 +507,10 @@ code{font-family:"JetBrains Mono",monospace;font-size:13px;background:#ffffff0d;
   </div>
 
   <div class="timeline">
-    <div class="tl"><div class="when">Semaine 1-2</div><h4>Les fondations</h4><p>Identité, Google Maps, annuaires, création des comptes.</p></div>
-    <div class="tl"><div class="when">Semaine 3-6</div><h4>Le contenu & le site</h4><p>Première session photo/vidéo, site en ligne, rythme de publication lancé.</p></div>
-    <div class="tl"><div class="when">Mois 2-3</div><h4>L'accélération</h4><p>Influenceurs, offre Saint-Pierre, fidélité, analyse des chiffres.</p></div>
+    <div class="tl"><div class="when">Cette semaine</div><h4>Ouvrir le site</h4><p>Checklist de lancement (section 00) : réglages techniques, infos du patron, test en conditions réelles.</p></div>
+    <div class="tl"><div class="when">Fin décembre</div><h4>Les fondations</h4><p>Google Maps, annuaires, comptes réseaux, vraies photos, et la période des fêtes si le patron la valide.</p></div>
+    <div class="tl"><div class="when">Janvier</div><h4>Le contenu</h4><p>Vidéos, rythme de publication, QR en vitrine, nouvelle présentation du site.</p></div>
+    <div class="tl"><div class="when">Février – mars</div><h4>L'accélération</h4><p>Saint-Pierre (flyers, commandes groupées), influenceurs, bilan chiffré.</p></div>
   </div>
 
   <div class="phase"><h3>Phase 1 — Fondations</h3><span class="count mono" data-count="p1"></span></div>
@@ -500,7 +532,7 @@ code{font-family:"JetBrains Mono",monospace;font-size:13px;background:#ffffff0d;
     <li><input type="checkbox" id="b2"><span>30+ photos et menu complet ajoutés sur Google</span></li>
     <li><input type="checkbox" id="b3"><span>Session vidéo : 6-8 vidéos courtes d'avance</span></li>
     <li><input type="checkbox" id="b4"><span>9 premiers posts Instagram (grille qui donne envie) + Highlights</span></li>
-    <li><input type="checkbox" id="b5"><span>Achat du domaine + site one-page en ligne</span></li>
+    <li><input type="checkbox" id="b10"><span>Nouvelle présentation « donne faim » appliquée au site, avec les vraies photos</span></li>
     <li><input type="checkbox" id="b6"><span>Données structurées schema.org + test Google</span></li>
     <li><input type="checkbox" id="b7"><span>QR codes imprimés : avis Google, menu, Instagram</span></li>
     <li><input type="checkbox" id="b8"><span>Rythme lancé : 3 vidéos + stories quotidiennes</span></li>
@@ -509,12 +541,13 @@ code{font-family:"JetBrains Mono",monospace;font-size:13px;background:#ffffff0d;
 
   <div class="phase"><h3>Phase 3 — Accélération</h3><span class="count mono" data-count="p3"></span></div>
   <ul class="check" data-group="p3">
-    <li><input type="checkbox" id="c1"><span>Carte de fidélité lancée</span></li>
+    <li><input type="checkbox" id="c1b"><span>Points de fidélité mis en avant au comptoir (affiche « Scanne ton QR »)</span></li>
     <li><input type="checkbox" id="c2"><span>Offre personnel Saint-Pierre + flyers</span></li>
     <li><input type="checkbox" id="c3"><span>Contacter 5 micro-influenceurs food bruxellois</span></li>
     <li><input type="checkbox" id="c4"><span>Chevalet trottoir + stickers vitrine</span></li>
     <li><input type="checkbox" id="c5"><span>Posts Google hebdo en routine</span></li>
     <li><input type="checkbox" id="c6"><span>Présence dans les groupes Facebook du quartier</span></li>
+    <li><input type="checkbox" id="c8"><span>Proposition « commandes groupées » à un ou deux services de Saint-Pierre</span></li>
     <li><input type="checkbox" id="c7"><span>Bilan chiffré à 90 jours (section 12) et ajustements</span></li>
   </ul>
 </section>
@@ -533,7 +566,9 @@ code{font-family:"JetBrains Mono",monospace;font-size:13px;background:#ffffff0d;
     <tr><td>Appels + itinéraires demandés</td><td>Statistiques Google Business Profile</td><td class="mono">—</td><td class="mono">× 2</td></tr>
     <tr><td>Photos sur la fiche</td><td>Fiche Google</td><td class="mono">19</td><td class="mono">50+</td></tr>
     <tr><td>Abonnés Instagram / TikTok</td><td>Apps</td><td class="mono">0</td><td class="mono">500 / 1 000</td></tr>
-    <tr><td>Commandes WhatsApp / semaine</td><td>WhatsApp Business</td><td class="mono">0</td><td class="mono">à définir</td></tr>
+    <tr><td>Commandes en ligne / semaine</td><td>Espace personnel (<code>/staff/</code>)</td><td class="mono">0</td><td class="mono">50</td></tr>
+    <tr><td>Livraisons Saint-Pierre / semaine</td><td>Espace personnel, filtre « Livraisons »</td><td class="mono">0</td><td class="mono">20</td></tr>
+    <tr><td>Comptes clients</td><td>Supabase › Authentication</td><td class="mono">0</td><td class="mono">150</td></tr>
     <tr><td>« Comment nous avez-vous connus ? »</td><td>Demander au comptoir (1 semaine/mois)</td><td class="mono">—</td><td class="mono">suivi</td></tr>
   </table>
   <div class="callout info"><b class="t">Le seul vrai juge</b>Les abonnés, c'est bien ; le chiffre qui compte pour le patron, c'est le nombre de sandwichs vendus. Demande-lui de comparer son chiffre d'affaires mois par mois.</div>

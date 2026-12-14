@@ -365,6 +365,10 @@ img{display:block}
 .opts.many{display:grid;grid-auto-flow:column;grid-template-rows:repeat(2,auto);grid-auto-columns:82px;row-gap:12px}
 .oc .lb{max-width:84px}
 .cl .th .th-ic{display:grid;place-items:center;width:100%;height:100%}
+.ph.ph-can{display:grid;place-items:center;background:var(--fill)}
+.ph.ph-can svg{width:46%;height:70%}
+.shimg.sh-can{display:grid;place-items:center;background:linear-gradient(160deg,#f6efe5,#ecdfcf)}
+.shimg.sh-can>svg{height:62%;width:auto;filter:drop-shadow(0 10px 18px #0003)}
 .cl .th .th-ic svg{width:72%;height:84%;object-fit:contain}
 .atl-f{display:flex;gap:10px;padding:12px 16px 0}
 .recap-l{padding:8px 20px 0;max-height:38vh;overflow:auto}
@@ -1325,10 +1329,11 @@ const ART = (() => {
   const SRC = id => `assets/atelier/${id}.webp`;
   const K = 380 / 900, W = 380, H = 360 * K, X = 10;      // calque posé sur 380 px de large
   const TOP = 62 * K;                                     // bord haut du pain dans le calque (charnière)
-  const ORDER = ["salade", "marine", "pane", "viande", "poisson", "merguez", "kefta", "boulette", "tomate", "oignon", "mais", "carotte",
+  const ORDER = ["salade", "marine", "pane", "cordonbleu", "viande", "hamburger", "poisson", "merguez", "kefta", "boulette", "tomate", "oignon", "mais", "carotte",
                  "fromage", "feta", "oeuf", "poivron", "patate", "olive", "croquette", "oignonfrit"];
   /* ingrédients qui réutilisent un dessin existant */
-  const AL = { hamburger: "viande", cordonbleu: "croquette", sandwich: "pain", panini: "pain", durum: "tortilla" };
+  const AL = { sandwich: "pain" };
+  const LIDS = { pain: "pain-dessus", panini: "panini-dessus" };
   const layersOf = k => k === "mixte" ? ["marine", "viande"] : [AL[k] || k];
   let UID = 0;
   const img = (id, y) => `<image href="${SRC(id)}" x="${X}" y="${y.toFixed(1)}" width="${W}" height="${H.toFixed(1)}"/>`;
@@ -1341,9 +1346,9 @@ const ART = (() => {
     ORDER.forEach(l => items.filter(([, x]) => x === l).forEach(([k]) =>
       o += `<g class="ly${k === fresh ? " drop" : ""}" data-k="${k}">${img(l, y)}</g>`));
     sel.sauces.forEach(s => o += `<g class="ly${s === fresh ? " drop" : ""}" data-k="${s}">${img(s, y)}</g>`);
-    if (opts.lid && base === "pain") {
+    if (opts.lid && LIDS[base]) {
       const hinge = y + TOP;
-      o += `<g id="lid" data-h="${hinge.toFixed(1)}" style="pointer-events:none"><image id="lidImg" x="${X}" y="${y}" width="${W}" height="${H.toFixed(1)}"/></g>`;
+      o += `<g id="lid" data-h="${hinge.toFixed(1)}" data-b="${base}" style="pointer-events:none"><image id="lidImg" x="${X}" y="${y}" width="${W}" height="${H.toFixed(1)}"/></g>`;
     }
     return o;
   }
@@ -1353,21 +1358,20 @@ const ART = (() => {
     if (!g || !im) return;
     const h = +g.dataset.h, lift = s > 0 ? -15 * s : 0;
     g.setAttribute("transform", `translate(0 ${h + lift}) scale(1 ${s.toFixed(3)}) translate(0 ${-h})`);
-    const want = SRC(s > 0 ? "pain-dessus" : "pain");
+    const b = g.dataset.b || "pain", want = SRC(s > 0 ? LIDS[b] : b);
     if (im.getAttribute("href") !== want) im.setAttribute("href", want);
     g.style.filter = s > 0 ? "drop-shadow(0 6px 5px rgba(59,36,16,.28))" : "";
   }
   function icon(id) {
     if (ART_OLD.SAUCE[id]) return ART_OLD.icon(id);
-    if (id === "panini") return `<g transform="rotate(-18)"><image href="${SRC("pain-dessus")}" x="-40" y="-16" width="80" height="32"/><g stroke="#6b3a12" stroke-opacity=".55" stroke-width="2.4" stroke-linecap="round"><path d="M-24-9l6 18M-10-11l6 22M4-11l6 22M18-9l6 18"/></g></g>`;
     id = AL[id] || id;
-    if (id === "pain" || id === "tortilla" || id === "msemen")
-      return `<g transform="rotate(-18)"><image href="${SRC(id === "pain" ? "pain-dessus" : id)}" x="-40" y="-16" width="80" height="32"/></g>`;
+    if (["pain", "panini", "tortilla", "msemen", "durum"].includes(id))
+      return `<g transform="rotate(-18)"><image href="${SRC(LIDS[id] || id)}" x="-40" y="-16" width="80" height="32"/></g>`;
     const ic = (l, x = -36, y = -36, w = 72) => `<image href="${SRC("ic/" + l)}" x="${x}" y="${y}" width="${w}" height="${w}"/>`;
     if (id === "mixte") return ic("viande", -34, -30, 56) + ic("marine", -20, -24, 60);
     return ic(id);
   }
-  const ALL = ["pain", "pain-dessus", "tortilla", "msemen", ...ORDER, ...Object.keys(ART_OLD.SAUCE), ...ORDER.map(x => "ic/" + x)];
+  const ALL = ["pain", "pain-dessus", "panini", "panini-dessus", "tortilla", "msemen", "durum", ...ORDER, ...Object.keys(ART_OLD.SAUCE), ...ORDER.map(x => "ic/" + x)];
   let pre = false;
   function preload() { if (pre) return; pre = true; ALL.forEach(id => { const i = new Image(); i.src = SRC(id) }) }
   return { scene, icon, setLid, preload, SAUCE: ART_OLD.SAUCE };
@@ -1425,6 +1429,13 @@ const CONFIG = {
    MENU
    ===================================================================== */
 const o=(l,p=0)=>({label:l,price:p});
+/* BOISSONS — liste du patron : tout à 2 €, sauf Capri-Sun 1 € */
+const BOISSONS=[{id:"eau",label:"Eau",price:2,c:"#4aa8e8",l:"#fff",w:1},{id:"coca",label:"Coca",price:2,c:"#e41e2b",l:"#fff"},{id:"cocazero",label:"Coca zéro",price:2,c:"#1b1b1b",l:"#e41e2b"},
+  {id:"palescola",label:"Pales cola",price:2,c:"#2b1d4f",l:"#e8c547"},{id:"palesmojito",label:"Pales mojito myrtille",price:2,c:"#3b3f8f",l:"#8fd18b"},{id:"palespeche",label:"Pales pêche blanche violette",price:2,c:"#7a3e8c",l:"#f6c6a8"},
+  {id:"sprite",label:"Sprite",price:2,c:"#11a04a",l:"#ffd400"},{id:"fanta",label:"Fanta Orange",price:2,c:"#ff8a00",l:"#1f5fbf"},{id:"ayran",label:"Ayran",price:2,c:"#f1f1ea",l:"#2b6cb0"},
+  {id:"spa",label:"Eau Spa",price:2,c:"#7cc3ef",l:"#e2262c",w:1},{id:"icetea",label:"Ice tea pêche",price:2,c:"#d98a1c",l:"#fff3d0"},{id:"oasisfraise",label:"Oasis fraise",price:2,c:"#e0315a",l:"#f9d54a"},
+  {id:"oasistropical",label:"Oasis tropical",price:2,c:"#f7a400",l:"#e0315a"},{id:"loozapeche",label:"Looza pêche",price:2,c:"#f39a4c",l:"#2f7d3b"},{id:"loozapomme",label:"Looza pomme",price:2,c:"#7bbf3a",l:"#2f7d3b"},
+  {id:"caprisun",label:"Capri-Sun",price:1,c:"#c9ccd1",l:"#e94b3c"}];
 const FORMAT={id:"format",label:"Pain ou tortilla",type:"single",required:true,defaults:["Pain"],options:[o("Pain"),o("Tortilla",1.5)]};
 const SAUCES={id:"sauce",label:"Sauces",sub:"2 maximum",type:"multi",max:2,options:["Andalouse","Mayonnaise","Ketchup","Pili pili","Samouraï","Blanche","Cocktail","Algérienne","Harissa","Brasil","Tartare"].map(l=>o(l))};
 const CRUD={id:"crud",label:"Crudités",sub:"Décoche ce que tu ne veux pas",type:"multi",max:9,defaults:["Salade","Tomate","Oignon","Carotte"],options:["Salade","Tomate","Oignon","Maïs","Carotte"].map(l=>o(l))};
@@ -1432,7 +1443,7 @@ const SUPPL={id:"sup",label:"Suppléments",type:"multi",max:9,options:[o("Œuf",
 const VIANDE={id:"viande",label:"Ta viande",type:"single",required:true,options:["Poulet mariné","Poulet pané","Viande","Merguez","Boulette","Mixte"].map(l=>o(l))};
 const TAILLE={id:"taille",label:"Taille",type:"single",required:true,defaults:["Moyen"],options:[o("Moyen"),o("Extra L",5)]};
 const PSUP={id:"psup",label:"Suppléments",type:"multi",max:2,options:[o("Poulet",1),o("Fromage",.5)]};
-const SOFT={id:"soft",label:"Ton soft",type:"single",required:true,options:["Coca-Cola","Coca-Cola Zero","Fanta","Sprite","Ice Tea"].map(l=>o(l))};
+const SOFT={id:"soft",label:"Ta boisson",type:"single",required:true,options:BOISSONS.filter(b=>b.price===2).map(b=>o(b.label))};
 const HOT=[FORMAT,SAUCES,CRUD,SUPPL];
 
 const MENU=[
@@ -1475,8 +1486,8 @@ const MENU=[
     {id:"o2",name:"Portion viande",desc:"Une portion de viande au choix.",price:4,groups:[VIANDE]},
   ]},
   {id:"boissons",title:"Boissons",hint:"",items:[
-    {id:"b1",name:"Soft",desc:"Canette au choix.",price:2,groups:[SOFT]},
-    {id:"b2",name:"Eau",desc:"Plate ou pétillante.",price:2,groups:[{id:"eau",label:"Choix",type:"single",required:true,options:[o("Plate"),o("Pétillante")]}]},
+    {id:"b1",name:"Boisson fraîche",desc:"Canette ou bouteille au choix : Coca, Pales, Oasis, Looza, Ayran, eau…",price:2,groups:[SOFT]},
+    {id:"b2",name:"Capri-Sun",desc:"",price:1,svg:"caprisun"},
     {id:"b3",name:"Café",desc:"",price:2.5},
     {id:"b4",name:"Thé",desc:"",price:2.5},
   ]},
@@ -1511,20 +1522,20 @@ const ATL={
     {id:"cocktail",label:"Cocktail"},{id:"algerienne",label:"Algérienne"},{id:"harissa",label:"Harissa"},{id:"brasil",label:"Brasil"},{id:"tartare",label:"Tartare"}],
   supps:[{id:"oeuf",label:"Œuf",price:1},{id:"fromage",label:"Fromage",price:.5},{id:"patate",label:"Pomme de terre",price:1},{id:"oignonfrit",label:"Oignon frit",price:.5},{id:"poivron",label:"Poivron",price:1},
     {id:"feta",label:"Fêta",price:1},{id:"croquette",label:"Croquette de fromage",price:1},{id:"tortilla",label:"Tortilla",price:1.5},{id:"olive",label:"Olive",price:1}],
-  boisson:[{id:"eau",label:"Eau",price:2,c:"#4aa8e8",l:"#fff",w:1},{id:"coca",label:"Coca",price:2,c:"#e41e2b",l:"#fff"},{id:"cocazero",label:"Coca zéro",price:2,c:"#1b1b1b",l:"#e41e2b"},
-    {id:"palescola",label:"Pales cola",price:2,c:"#2b1d4f",l:"#e8c547"},{id:"palesmojito",label:"Pales mojito myrtille",price:2,c:"#3b3f8f",l:"#8fd18b"},{id:"palespeche",label:"Pales pêche blanche violette",price:2,c:"#7a3e8c",l:"#f6c6a8"},
-    {id:"sprite",label:"Sprite",price:2,c:"#11a04a",l:"#ffd400"},{id:"fanta",label:"Fanta Orange",price:2,c:"#ff8a00",l:"#1f5fbf"},{id:"ayran",label:"Ayran",price:2,c:"#f1f1ea",l:"#2b6cb0"},
-    {id:"spa",label:"Eau Spa",price:2,c:"#7cc3ef",l:"#e2262c",w:1},{id:"icetea",label:"Ice tea pêche",price:2,c:"#d98a1c",l:"#fff3d0"},{id:"oasisfraise",label:"Oasis fraise",price:2,c:"#e0315a",l:"#f9d54a"},
-    {id:"oasistropical",label:"Oasis tropical",price:2,c:"#f7a400",l:"#e0315a"},{id:"loozapeche",label:"Looza pêche",price:2,c:"#f39a4c",l:"#2f7d3b"},{id:"loozapomme",label:"Looza pomme",price:2,c:"#7bbf3a",l:"#2f7d3b"},
-    {id:"caprisun",label:"Capri-Sun",price:1,c:"#c9ccd1",l:"#e94b3c"}],
+  boisson:BOISSONS,
   extras:[{id:"tiraspeculos",label:"Tiramisu spéculoos",price:3.5,ic:"tira",col:"#b8763a"},{id:"tirabueno",label:"Tiramisu Bueno",price:3.5,ic:"tira",col:"#7a4a2a"},
     {id:"croquettes3",label:"Croquettes de fromage (3 pc)",price:4,ic:"croquette"},{id:"bouletteSauce",label:"Boulette avec sauce",price:2.5,ic:"boulette"}],
 };
 /* petits visuels des boissons et des extras de l'Atelier */
 const TIRA=c=>`<g transform="scale(.95)"><path d="M-22-14h44l-6 38a6 6 0 0 1-6 5h-20a6 6 0 0 1-6-5z" fill="#fff" fill-opacity=".55" stroke="#cdbfae" stroke-width="2"/><path d="M-20-6h40l-1.6 8h-36.8z" fill="#f6ead2"/><path d="M-18.4 2h36.8l-1.4 8h-34z" fill="${c}"/><path d="M-17 10h34l-1.3 8h-31.4z" fill="#f6ead2"/><path d="M-21-14h42v6h-42z" fill="#8a5a33"/><circle cx="-8" cy="-16" r="2" fill="#5a3a22"/><circle cx="6" cy="-17" r="2" fill="#5a3a22"/></g>`;
+const XIC={
+  croquettes3:()=>[[-14,-12,-20],[14,-6,15],[-2,14,-5]].map(([x,y,r])=>`<g transform="translate(${x} ${y}) rotate(${r})"><image href="assets/atelier/ic/croquette.webp" x="-24" y="-24" width="48" height="48"/></g>`).join(""),
+  bouletteSauce:()=>`<ellipse cx="0" cy="8" rx="34" ry="24" fill="#fff" stroke="#d9cfc1" stroke-width="2.5"/><ellipse cx="0" cy="6" rx="27" ry="17" fill="#c8402a"/><ellipse cx="-6" cy="2" rx="12" ry="5" fill="#e0614a" opacity=".7"/>`
+    +[[-11,2],[10,0],[0,11]].map(([x,y])=>`<image href="assets/atelier/ic/boulette.webp" x="${x-13}" y="${y-13}" width="26" height="26"/>`).join("")+`<g fill="#5c9a32"><circle cx="-3" cy="-4" r="1.6"/><circle cx="14" cy="10" r="1.4"/><circle cx="-15" cy="12" r="1.4"/></g>`,
+};
 function atlIcon(k,x){
   if(k==="boisson")return `<g transform="translate(-20 -30)">${can(x).replace('<svg viewBox="0 0 40 60">','').replace('</svg>','')}</g>`;
-  if(k==="extras")return x.ic==="tira"?TIRA(x.col):ART.icon(x.ic);
+  if(k==="extras")return x.ic==="tira"?TIRA(x.col):XIC[x.id]?XIC[x.id]():ART.icon(x.ic);
   return ART.icon(x.id);
 }
 
@@ -1609,7 +1620,7 @@ function renderMenu(){
   $("#menuList").innerHTML=MENU.map(c=>`<section class="msec" id="c-${c.id}"><h2>${c.title}</h2>${c.hint?`<p class="hint">${c.hint}</p>`:""}
     ${c.id==="chauds"?`<button class="atl-row" data-go="atelier">${miniArt({base:"pain",items:["salade","marine","tomate"],sauces:["andalouse"]})}<span><b>Compose le tien</b><span>L'Atelier : sur mesure, ingrédient par ingrédient</span></span><span class="ar">${I.arrow}</span></button>`:""}
     <div class="list">${c.items.map(i=>`<button class="row" data-i="${i.id}"><div class="txt"><h3>${i.name}${i.tag?`<span class="tag ${i.veg?"v":i.x?"ex":""}">${i.tag}</span>`:""}</h3>${i.desc?`<p>${i.desc}</p>`:""}<div class="pr">${fmt(i.price)}${i.was?`<s>${fmt(i.was)}</s>`:""}</div></div>
-      <span class="media"><span class="ph"><img src="${imgT(i.id)}" alt="" loading="lazy" decoding="async" width="100" height="100"></span><span class="add" aria-hidden="true">${I.plus}</span></span></button>`).join("")}</div></section>`).join("");
+      <span class="media"><span class="ph${i.svg?" ph-can":""}">${i.svg?can(BOISSONS.find(b=>b.id===i.svg)):`<img src="${imgT(i.id)}" alt="" loading="lazy" decoding="async" width="100" height="100">`}</span><span class="add" aria-hidden="true">${I.plus}</span></span></button>`).join("")}</div></section>`).join("");
   $("#menuList").querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>openItem(b.dataset.i));
   $("#menuList").querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
   $("#pills").querySelectorAll("a").forEach(a=>a.onclick=e=>{e.preventDefault();scrollToCat(a.dataset.c)});
@@ -1763,7 +1774,7 @@ const OPT_IC={"Poulet mariné":"marine","Poulet":"marine","Poulet pané":"pane",
   "Hamburger":"hamburger","Kefta":"kefta","Cordon bleu":"cordonbleu",
   "Andalouse":"andalouse","Samouraï":"samourai","Algérienne":"algerienne","Américaine":"americaine","Mayonnaise":"mayo","Ketchup":"ketchup","Cocktail":"cocktail","Harissa":"harissa","Pili pili":"pilipili","Blanche":"blanche","Brasil":"brasil","Tartare":"tartare","Pain":"pain","Tortilla":"tortilla"};
 function optIcon(label){
-  const d=DRINKS.find(x=>x.opt===label);if(d)return `<span class="oi oi-can">${can(d)}</span>`;
+  const d=BOISSONS.find(x=>x.label===label);if(d)return `<span class="oi oi-can">${can(d)}</span>`;
   const k=OPT_IC[label];return k?`<span class="oi"><svg viewBox="-40 -40 80 80">${ART.icon(k)}</svg></span>`:"";
 }
 function openItem(id){
@@ -1771,7 +1782,7 @@ function openItem(id){
   const draw=()=>{
     const scroll=sheet.querySelector(".sb")?.scrollTop||0;const note=sheet.querySelector("#iNote")?.value||"";
     const missing=(it.groups||[]).filter(g=>g.required&&!(sel[g.id]||[]).length);
-    sheet.innerHTML=`<div class="shimg"><img src="${imgL(it.id)}" alt="${esc(it.name)}"><div class="grab"></div><button class="x" data-close aria-label="Fermer">${I.x}</button></div>
+    sheet.innerHTML=`<div class="shimg${it.svg?" sh-can":""}">${it.svg?can(BOISSONS.find(b=>b.id===it.svg)):`<img src="${imgL(it.id)}" alt="${esc(it.name)}">`}<div class="grab"></div><button class="x" data-close aria-label="Fermer">${I.x}</button></div>
       <div class="sh"><div class="tt">${it.tag?`<span class="tag ${it.x?"ex":it.veg?"v":""}">${it.tag}</span>`:""}<h3 style="margin-top:${it.tag?6:0}px">${it.name}</h3>${it.desc?`<p>${it.desc}</p>`:""}<div class="pr">${fmt(it.price)}${it.was?`<s>${fmt(it.was)}</s>`:""}</div></div></div>
       <div class="sb">${(it.groups||[]).map(g=>{const v=sel[g.id]||[];const ok=g.required&&v.length;
         return `<div class="grp"><div class="gh"><b>${g.label}</b><span class="${g.required?(ok?"ok":"req"):""}">${g.required?(ok?"✓":"Obligatoire"):"Optionnel"}</span></div>${g.sub?`<div class="gsub">${g.sub}</div>`:""}
@@ -1802,7 +1813,7 @@ function openItem(id){
 
 function lineThumb(l){
   if(l.art)return `<svg viewBox="0 100 400 200">${ART.scene(l.art)}</svg>`;
-  const ab=/^ab-/.test(l.id)&&fid("boisson",l.id.slice(3)),ax=/^ax-/.test(l.id)&&fid("extras",l.id.slice(3));
+  const ab=(/^ab-/.test(l.id)&&fid("boisson",l.id.slice(3)))||(/^b[12]$/.test(l.id)&&BOISSONS.find(b=>b.label===l.name||(l.sel&&l.sel.soft&&b.label===l.sel.soft[0])||(l.id==="b2"&&b.id==="caprisun"))),ax=/^ax-/.test(l.id)&&fid("extras",l.id.slice(3));
   if(ab)return `<span class="th-ic">${can(ab)}</span>`;
   if(ax)return `<span class="th-ic"><svg viewBox="-40 -40 80 80">${atlIcon("extras",ax)}</svg></span>`;
   return `<img src="${imgT(l.id)}" alt="">`;
@@ -1851,23 +1862,20 @@ function slots(day){const n=nowMin();
   const out=[];for(let m=st;m<=cl-15;m+=15)out.push(toHM(m));if(day.off===0&&openState().open&&out.length)out.unshift("ASAP");return out}
 let co={};
 /* Proposition de boisson au moment de finaliser */
-const DRINKS=[
-  {id:"b1",opt:"Coca-Cola",c:"#e41e2b",l:"#fff"},{id:"b1",opt:"Coca-Cola Zero",c:"#1b1b1b",l:"#e41e2b"},
-  {id:"b1",opt:"Fanta",c:"#ff8a00",l:"#1f5fbf"},{id:"b1",opt:"Sprite",c:"#11a04a",l:"#ffd400"},
-  {id:"b1",opt:"Ice Tea",c:"#d98a1c",l:"#fff3d0"},{id:"b2",opt:"Plate",c:"#4aa8e8",l:"#fff",w:1},{id:"b2",opt:"Pétillante",c:"#2b7fc4",l:"#fff",w:1}];
+const DRINKS=BOISSONS.map(b=>({...b,id:b.id==="caprisun"?"b2":"b1",opt:b.id==="caprisun"?"":b.label}));
 const can=d=>d.w?`<svg viewBox="0 0 40 60"><path d="M15 4h10v6l4 6v38a3 3 0 0 1-3 3H14a3 3 0 0 1-3-3V16l4-6z" fill="${d.c}" opacity=".9"/><rect x="11" y="26" width="18" height="14" fill="${d.l}"/><path d="M14 18v32" stroke="#fff" stroke-opacity=".5" stroke-width="2.5" stroke-linecap="round"/><rect x="14" y="1" width="12" height="5" rx="1.5" fill="#1d4f7a"/></svg>`
   :`<svg viewBox="0 0 40 60"><rect x="8" y="6" width="24" height="50" rx="5" fill="${d.c}"/><rect x="10" y="3" width="20" height="6" rx="3" fill="#cfd3d6"/><path d="M8 24q12 8 24 0v10q-12 8-24 0z" fill="${d.l}" opacity=".9"/><path d="M13 12v38" stroke="#fff" stroke-opacity=".45" stroke-width="3" stroke-linecap="round"/></svg>`;
-const drinkLine=d=>S.cart.find(l=>l.id===d.id&&l.opts===d.opt&&!l.note);
+const drinkLine=d=>S.cart.find(l=>l.id===d.id&&l.name===d.label&&!l.note);
 function drinkUpHTML(){
   const n=DRINKS.reduce((a,d)=>a+(drinkLine(d)?.qty||0),0);
-  return `<div class="drink-up"><div class="du-h"><div><b>${n?"Bien vu, c'est noté":"Une boisson avec ça ?"}</b><span>${n?`${n} boisson${n>1?"s":""} ajoutée${n>1?"s":""}`:"Canette ou eau fraîche · "+fmt(2)}</span></div>${n?`<i class="ok">${I.check}</i>`:""}</div>
-    <div class="du-l">${DRINKS.map((d,i)=>{const q=drinkLine(d)?.qty||0;return `<div class="du${q?" on":""}"><button class="du-b" data-dk="${i}" aria-label="Ajouter ${d.w?"Eau "+d.opt.toLowerCase():d.opt}">${can(d)}${q?`<span class="q">${q}</span>`:`<span class="p">${I.plus}</span>`}</button><span class="du-n">${d.w?"Eau "+d.opt.toLowerCase():d.opt}</span>${q?`<button class="du-m" data-dm="${i}" aria-label="Retirer">${I.minus}</button>`:""}</div>`}).join("")}</div></div>`;
+  return `<div class="drink-up"><div class="du-h"><div><b>${n?"Bien vu, c'est noté":"Une boisson avec ça ?"}</b><span>${n?`${n} boisson${n>1?"s":""} ajoutée${n>1?"s":""}`:`${fmt(2)} · Capri-Sun ${fmt(1)}`}</span></div>${n?`<i class="ok">${I.check}</i>`:""}</div>
+    <div class="du-l">${DRINKS.map((d,i)=>{const q=drinkLine(d)?.qty||0;return `<div class="du${q?" on":""}"><button class="du-b" data-dk="${i}" aria-label="Ajouter ${esc(d.label)}">${can(d)}${q?`<span class="q">${q}</span>`:`<span class="p">${I.plus}</span>`}</button><span class="du-n">${d.label}</span>${q?`<button class="du-m" data-dm="${i}" aria-label="Retirer">${I.minus}</button>`:""}</div>`}).join("")}</div></div>`;
 }
 function addDrink(i,delta){const d=DRINKS[i],it=ITEMS[d.id],l=drinkLine(d);
-  if(l){l.qty+=delta;if(l.qty<=0)S.cart.splice(S.cart.indexOf(l),1)}else if(delta>0)S.cart.push({id:d.id,name:it.name,opts:d.opt,note:"",unit:it.price,qty:1,sel:{[it.groups[0].id]:[d.opt]}});
+  if(l){l.qty+=delta;if(l.qty<=0)S.cart.splice(S.cart.indexOf(l),1)}else if(delta>0)S.cart.push({id:d.id,name:d.label,opts:"",note:"",unit:d.price,qty:1,...(it.groups?{sel:{[it.groups[0].id]:[d.opt]}}:{})});
   update()}
 function openCheckout(){
-  if(!canCheckout())return;view="co";co.drink=!S.cart.some(l=>/^b\d/.test(l.id)||l.id==="m1");const D=days();co.d=Math.max(0,D.findIndex(d=>slots(d).length));co.s=null;
+  if(!canCheckout())return;view="co";co.drink=!S.cart.some(l=>/^b\d/.test(l.id)||/^ab-/.test(l.id)||l.id==="m1");const D=days();co.d=Math.max(0,D.findIndex(d=>slots(d).length));co.s=null;
   let saved={};try{saved=JSON.parse(localStorage.getItem("menzili-client")||"{}")}catch(e){}
   const vals={cName:saved.name||"",cTel:saved.tel||"",cSvc:saved.svc||"",cLoc:saved.loc||"",cNote:""};
   const draw=()=>{

@@ -108,6 +108,23 @@ main{margin-left:280px;padding:0 56px 120px;max-width:1180px}
 nav a{display:flex;gap:10px;align-items:baseline;padding:7px 10px;border-radius:8px;color:var(--mute);text-decoration:none;font-size:13.5px;border-left:3px solid transparent}
 nav a:hover{background:#ffffff08;color:var(--ink)}
 nav a .n{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--dim);width:18px}
+nav .navh{font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:1.6px;text-transform:uppercase;color:var(--dim);padding:14px 10px 6px}
+nav .navh:first-child{padding-top:4px}
+.part{margin:80px 0 -20px;padding:18px 0 0;border-top:1px solid var(--line)}
+.part .k{font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:2px;text-transform:uppercase;color:var(--dim)}
+.part h2{font-family:Fraunces,serif;font-size:clamp(30px,4.4vw,44px);margin:6px 0 4px;line-height:1.05}
+.part p{color:var(--mute);margin:0;max-width:640px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:14px 0;position:relative}
+.step .no{position:absolute;left:-14px;top:16px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--c-site);color:#0b1620;font:700 13px "JetBrains Mono",monospace}
+.step h4{font-family:Fraunces,serif;font-size:19px;margin:0 0 2px;padding-left:10px}
+.step .who2{font-family:"JetBrains Mono",monospace;font-size:10.5px;color:var(--dim);letter-spacing:1px;padding-left:10px}
+.step ol{margin:10px 0 0;padding-left:30px}.step ol li{margin:6px 0;font-size:14.6px}
+.step .ok{margin-top:10px;padding:8px 12px;border-radius:10px;background:#5fbf8f14;color:var(--mint);font-size:13.5px}
+.step .ok::before{content:"✓ Vérifier : ";font-weight:700}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+.flow span{font-family:"JetBrains Mono",monospace;font-size:12px;padding:7px 11px;border-radius:9px;background:var(--card);border:1px solid var(--line)}
+.flow i{color:var(--dim);font-style:normal}
+@media(max-width:820px){.step .no{left:-8px}.step{padding-left:24px}}
 .progress-side{margin-top:22px;padding-top:18px;border-top:1px solid var(--line);font-size:12px;color:var(--mute)}
 .bar{height:6px;background:#ffffff10;border-radius:6px;overflow:hidden;margin-top:8px}
 .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--harissa),var(--saffron));transition:width .4s}
@@ -201,7 +218,12 @@ code{font-family:"JetBrains Mono",monospace;font-size:13px;background:#ffffff0d;
     <span><i class="dot" style="background:var(--c-notes)"></i>Notes</span>
   </div>
   <nav>
-    <a href="#lancement" style="border-color:var(--c-site)"><span class="n">00</span>Lancement du site</a>
+    <div class="navh">Partie 1 · Le site</div>
+    <a href="#lancement" style="border-color:var(--c-site)"><span class="n">A</span>Où on en est</a>
+    <a href="#miseenservice" style="border-color:var(--c-site)"><span class="n">B</span>Mise en service</a>
+    <a href="#quotidien" style="border-color:var(--c-site)"><span class="n">C</span>Au quotidien</a>
+    <a href="#entretien" style="border-color:var(--c-site)"><span class="n">D</span>Entretien</a>
+    <div class="navh">Partie 2 · La visibilité</div>
     <a href="#diagnostic" style="border-color:var(--c-diag)"><span class="n">01</span>Diagnostic</a>
     <a href="#strategie" style="border-color:var(--c-diag)"><span class="n">02</span>Positionnement</a>
     <a href="#google" style="border-color:var(--c-google)"><span class="n">03</span>Google Maps</a>
@@ -225,7 +247,7 @@ code{font-family:"JetBrains Mono",monospace;font-size:13px;background:#ffffff0d;
 <main>
 
 <header class="hero">
-  <div class="eyebrow">Dossier stratégique · Communication & visibilité</div>
+  <div class="eyebrow">Dossier · Lancement du site & visibilité</div>
   <h1>Faire de Menzïli <em>le</em> snack<br>qu'on trouve en premier.</h1>
   <p class="lede">Un snack sandwichs de la Rue Haute, à deux pas de l'hôpital Saint-Pierre, que ses clients adorent. Le site de commande est prêt : il reste quelques réglages pour l'ouvrir au public, puis à le faire connaître. Ce plan dit quoi faire, et dans quel ordre.</p>
   <div class="stats">
@@ -238,10 +260,12 @@ code{font-family:"JetBrains Mono",monospace;font-size:13px;background:#ffffff0d;
   </div>
 </header>
 
-<!-- 00 -->
+<div class="part"><div class="k">Partie 1</div><h2>Le site : l'ouvrir, puis s'en servir</h2><p>Pas de promo ici. Juste ce qu'il faut pour que le site soit accessible, fiable, et que l'équipe sache l'utiliser.</p></div>
+
+<!-- A -->
 <section id="lancement">
   <div class="sec-head">
-    <div class="eyebrow"><i class="dot" style="background:var(--c-site)"></i>00 · Lancement du site</div>
+    <div class="eyebrow"><i class="dot" style="background:var(--c-site)"></i>A · Où on en est</div>
     <h2>Le site est <em>prêt</em>.</h2>
     <p class="subtitle">Techniquement, tout fonctionne et a été testé. Avant de l'annoncer au public, il reste des réglages : certains techniques (Arthur), d'autres que seul le patron peut donner.</p>
   </div>
@@ -272,7 +296,142 @@ code{font-family:"JetBrains Mono",monospace;font-size:13px;background:#ffffff0d;
   </ul>
   <div class="callout info"><b class="t">À chaque changement de prix</b>Le serveur vérifie les prix grâce à un catalogue. Après chaque modification sur le site : <code>node tools/gen-catalog.mjs</code>, puis exécuter <code>supabase/catalogue.sql</code> dans Supabase. Si on oublie, les commandes passent quand même, mais le comptoir voit « Catalogue à mettre à jour ».</div>
   <div class="callout tip"><b class="t">En réflexion : les commandes avec l'hôpital</b>Aller plus loin que la livraison individuelle : commandes groupées par service, plateaux pour les réunions et les fins d'année, peut-être une facture mensuelle. Il faut d'abord savoir qui commande, qui paie, et si le patron a un contact à Saint-Pierre (voir la section 10).</div>
+  <div class="callout info"><b class="t">Comment faire chaque étape</b>Le détail pas à pas est juste en dessous, dans « Mise en service ».</div>
 </section>
+
+<!-- B -->
+<section id="miseenservice">
+  <div class="sec-head">
+    <div class="eyebrow"><i class="dot" style="background:var(--c-site)"></i>B · Mise en service</div>
+    <h2>Pas à pas, <em>dans l'ordre</em>.</h2>
+    <p class="subtitle">À faire une seule fois. Compter une soirée côté Arthur, et une heure avec le patron pour ses infos et le test final.</p>
+  </div>
+
+  <div class="step"><span class="no">1</span><h4>Base de données</h4><div class="who2">ARTHUR · 5 MIN</div>
+    <ol><li>Ouvrir Supabase et choisir le projet Menzïli : l'adresse doit contenir <code>uhydikiumxveesktvfps</code>.</li>
+    <li>SQL Editor : coller et exécuter <code>supabase/catalogue.sql</code> (dans le dépôt GitHub).</li>
+    <li>Puis coller et exécuter <code>supabase/securite.sql</code>.</li></ol>
+    <div class="ok">les deux affichent « Success », sans erreur.</div></div>
+
+  <div class="step"><span class="no">2</span><h4>E-mails de connexion</h4><div class="who2">ARTHUR · 20 MIN</div>
+    <p style="padding-left:10px;margin:6px 0 0;font-size:14.6px;color:var(--mute)">Sans ça, Supabase n'envoie que 2 codes de connexion par heure. Le personnel se connecte justement par e-mail.</p>
+    <ol><li>Créer un compte gratuit chez <b>Brevo</b> (300 e-mails par jour) avec l'adresse e-mail du snack, et vérifier cette adresse comme expéditeur.</li>
+    <li>Dans Brevo : <i>SMTP & API</i>, puis générer une clé SMTP.</li>
+    <li>Dans Supabase : <i>Authentication</i>, réglages des e-mails, <i>SMTP Settings</i>. Activer le SMTP personnalisé avec l'hôte <code>smtp-relay.brevo.com</code>, le port <code>587</code>, l'identifiant SMTP Brevo, la clé SMTP comme mot de passe, l'adresse du snack comme expéditeur et « Menzïli » comme nom.</li>
+    <li>Dans Supabase : <i>Authentication › Rate limits</i>, monter la limite d'e-mails par heure (30, par exemple).</li></ol>
+    <div class="ok">demander un code de connexion sur le site : l'e-mail arrive en moins d'une minute, au nom de Menzïli.</div></div>
+
+  <div class="step"><span class="no">3</span><h4>Comptes du personnel</h4><div class="who2">ARTHUR + CHAQUE EMPLOYÉ · 5 MIN PAR PERSONNE</div>
+    <ol><li>L'employé ouvre le site, va dans <i>Mon profil</i> et se connecte avec son e-mail (une seule fois).</li>
+    <li>Arthur, dans le SQL Editor, en remplaçant le prénom et l'e-mail :<br><code>insert into public.team (user_id, name) select id, 'Prénom' from auth.users where email = 'adresse@exemple.be' on conflict (user_id) do update set name = excluded.name;</code></li></ol>
+    <div class="ok">l'employé ouvre <code>/staff/</code> et voit l'écran des commandes (et non « réservé au personnel »).</div></div>
+
+  <div class="step"><span class="no">4</span><h4>Les infos du patron dans le site</h4><div class="who2">PATRON DONNE · ARTHUR SAISIT</div>
+    <ol><li><b>Horaires</b> : <code>CONFIG.hours</code> dans <code>index.html</code>. Ce sont eux qui décident quels créneaux sont proposés aux clients.</li>
+    <li><b>Mentions légales</b> : <code>CONFIG.legal</code> (exploitant, forme juridique, n° BCE, e-mail).</li>
+    <li><b>Allergènes</b> : le tableau dans la page « Allergènes » du pied de page.</li>
+    <li><b>Prix validés</b> : si un prix change, lancer <code>node tools/gen-catalog.mjs</code> puis réexécuter <code>catalogue.sql</code>.</li></ol>
+    <div class="ok">plus aucun texte entre crochets dans le pied de page (Mentions légales, CGV, Allergènes).</div></div>
+
+  <div class="step"><span class="no">5</span><h4>Le poste au comptoir</h4><div class="who2">PATRON · 10 MIN</div>
+    <ol><li>Une tablette ou un téléphone dédié, branché sur secteur, sur le wifi du snack.</li>
+    <li>Ouvrir <code>kohdrare.github.io/Menzili/staff/</code>, se connecter, puis <i>Partager › Sur l'écran d'accueil</i> pour l'ouvrir comme une app.</li>
+    <li>Désactiver la mise en veille automatique et mettre le volume au maximum.</li>
+    <li>À chaque ouverture : toucher <b>« 🔕 Activer le son »</b> (le navigateur l'exige une fois).</li></ol>
+    <div class="ok">le bouton affiche « 🔔 Son activé ».</div></div>
+
+  <div class="step"><span class="no">6</span><h4>Test en conditions réelles</h4><div class="who2">ARTHUR + PATRON · 20 MIN</div>
+    <ol><li>Depuis un téléphone personnel : une commande à emporter, avec un compte client.</li>
+    <li>Une commande Atelier, sans compte.</li>
+    <li>Une livraison Saint-Pierre pour demain (avant 10:30 si c'est pour le jour même).</li>
+    <li>Au comptoir : faire passer chaque commande par <i>Commencer › Prête › Remise / Livrée</i>, et regarder le suivi sur le téléphone du client.</li>
+    <li>Scanner le QR du client test et ajouter des points.</li>
+    <li>Annuler les commandes test (bouton ⋯, puis <i>Annuler la commande</i>).</li></ol>
+    <div class="ok">sonnerie à chaque nouvelle commande, statuts visibles côté client, points crédités au compte test.</div></div>
+
+  <div class="step"><span class="no">7</span><h4>L'adresse menzili.be</h4><div class="who2">ARTHUR · FACULTATIF POUR OUVRIR</div>
+    <ol><li>GitHub : <i>Settings › Pages › Custom domain</i>, saisir <code>menzili.be</code>, puis cocher « Enforce HTTPS » une fois disponible.</li>
+    <li>one.com : DNS avec 4 enregistrements A vers <code>185.199.108.153</code>, <code>.109.153</code>, <code>.110.153</code> et <code>.111.153</code>, et un CNAME <code>www</code> vers <code>kohdrare.github.io</code>.</li>
+    <li>Supabase : <i>Authentication › URL Configuration</i>, avec <code>https://menzili.be</code> comme Site URL et dans les Redirect URLs.</li>
+    <li>Google Cloud (connexion Google) : ajouter <code>https://menzili.be</code> aux origines JavaScript autorisées.</li></ol>
+    <div class="ok">menzili.be ouvre le site en https, et la connexion Google fonctionne depuis cette adresse.</div></div>
+
+  <div class="callout tip"><b class="t">Ensuite, le site est ouvert</b>Le lien peut être partagé. Tant que les étapes 1 à 6 ne sont pas faites, mieux vaut ne pas le diffuser.</div>
+</section>
+
+<!-- C -->
+<section id="quotidien">
+  <div class="sec-head">
+    <div class="eyebrow"><i class="dot" style="background:var(--c-site)"></i>C · Au quotidien</div>
+    <h2>Le mode d'emploi <em>du comptoir</em>.</h2>
+    <p class="subtitle">Pour le patron et l'équipe. Tout se passe sur <code>/staff/</code>.</p>
+  </div>
+
+  <h3>Le trajet d'une commande</h3>
+  <div class="flow"><span>🔔 Nouvelle</span><i>→</i><span>Commencer</span><i>→</i><span>En préparation</span><i>→</i><span>Prête</span><i>→</i><span>Remise / Livrée</span></div>
+  <p>Le client voit chaque étape sur son téléphone. Quand il a un compte, ses points sont ajoutés tout seuls au moment de « Remise » ou « Livrée ».</p>
+
+  <div class="grid">
+    <div class="card"><h4>À l'ouverture</h4><ul class="list">
+      <li>Ouvrir l'espace personnel et toucher « Activer le son ».</li>
+      <li>Regarder l'onglet « À venir » : les commandes passées la veille pour aujourd'hui.</li>
+      <li>Vérifier qu'aucun bandeau rouge n'est affiché.</li></ul></div>
+    <div class="card"><h4>Quand ça sonne</h4><ul class="list">
+      <li>Lire la carte : articles, options, note du client 📝.</li>
+      <li>Toucher « Commencer » dès qu'on la lance, puis « Prête » quand elle est emballée.</li>
+      <li>« Remise » quand le client est parti avec, ou « Livrée » pour Saint-Pierre.</li></ul></div>
+    <div class="card"><h4>Livraisons Saint-Pierre</h4><ul class="list">
+      <li>Filtre « Livraisons » : créneau, service, lieu de remise et téléphone (cliquable).</li>
+      <li>Commandes du jour jusqu'à 10:30, livrées entre 11:30 et 14:00.</li>
+      <li>Préparer par créneau, puis livrer en une tournée.</li></ul></div>
+    <div class="card"><h4>Encaisser</h4><ul class="list">
+      <li>Le client paie au retrait ou à la livraison : Bancontact, carte ou espèces.</li>
+      <li>Le montant à encaisser est le total affiché sur la carte : il a déjà été vérifié par le serveur.</li>
+      <li>La réduction Saint-Pierre (−10 %) est déjà déduite. Vérifier le badge à la livraison.</li></ul></div>
+    <div class="card"><h4>Les points (QR)</h4><ul class="list">
+      <li>« Scanner un client » : le client montre son QR (<i>Mon profil › Mes points</i>).</li>
+      <li>Si la caméra ne lit pas : saisir le code de 9 caractères affiché sous le QR.</li>
+      <li>Récompenses : « Offrir une récompense ». Une erreur s'annule pendant 15 min.</li></ul></div>
+    <div class="card"><h4>Annuler ou revenir en arrière</h4><ul class="list">
+      <li>Bouton ⋯ sur la carte : revenir à l'étape d'avant, ou « Annuler la commande ».</li>
+      <li>Avant d'annuler, appeler le client (son numéro est sur la carte).</li>
+      <li>Une commande remise par erreur : ⋯, puis « Remettre en Prête ».</li></ul></div>
+  </div>
+
+  <h3>Les signaux à connaître</h3>
+  <table>
+    <tr><th>Ce qu'on voit</th><th>Ce que ça veut dire</th><th>Quoi faire</th></tr>
+    <tr><td>🔴 Bandeau « Connexion perdue »</td><td>Internet coupé : les nouvelles commandes n'arrivent plus</td><td>Vérifier le wifi, puis toucher « Recharger »</td></tr>
+    <tr><td>🔴 Bandeau « Session expirée »</td><td>Déconnecté de l'espace personnel</td><td>Recharger et se reconnecter avec son e-mail</td></tr>
+    <tr><td>⚠ « Prix corrigé »</td><td>Le panier avait un prix trop bas : le serveur a remis le bon prix</td><td>Rien : encaisser le total affiché</td></tr>
+    <tr><td>⚠ « Prix à vérifier »</td><td>Un article que le serveur ne connaît pas (ancien panier, nouveau plat)</td><td>Vérifier le prix avec la carte avant d'encaisser, puis prévenir Arthur</td></tr>
+    <tr><td>⚠ « Catalogue à mettre à jour »</td><td>Un prix a changé sur le site, mais pas dans le catalogue</td><td>Encaisser le prix affiché, et prévenir Arthur</td></tr>
+    <tr><td>Un client appelle pour sa commande</td><td>Il a un numéro du type <code>M482</code></td><td>Retrouver la carte avec ce numéro</td></tr>
+  </table>
+  <div class="callout warn"><b class="t">Si l'espace personnel ne marche plus du tout</b>Les clients sont invités à appeler le snack quand leur commande ne part pas. Prendre les commandes au téléphone le temps du problème, et prévenir Arthur.</div>
+</section>
+
+<!-- D -->
+<section id="entretien">
+  <div class="sec-head">
+    <div class="eyebrow"><i class="dot" style="background:var(--c-site)"></i>D · Entretien</div>
+    <h2>Le garder <em>à jour</em>.</h2>
+    <p class="subtitle">Côté Arthur : les changements courants, et où ils se font.</p>
+  </div>
+  <table>
+    <tr><th>Besoin</th><th>Où</th><th>À ne pas oublier</th></tr>
+    <tr><td>Changer un prix, ajouter ou retirer un plat</td><td><code>MENU</code> ou <code>ATL</code> dans <code>index.html</code></td><td><code>node tools/gen-catalog.mjs</code>, puis exécuter <code>catalogue.sql</code> dans Supabase</td></tr>
+    <tr><td>Changer les horaires, ou fermer un jour</td><td><code>CONFIG.hours</code></td><td>Mettre aussi à jour la fiche Google</td></tr>
+    <tr><td>Changer la réduction, les créneaux ou la limite de livraison</td><td><code>CONFIG.staffDiscount</code>, <code>CONFIG.delivery</code></td><td>Le serveur applique −10 % et 15 € minimum : prévenir pour adapter <code>securite.sql</code></td></tr>
+    <tr><td>Ajouter ou retirer un employé</td><td>SQL Editor (étape 3)</td><td>Retirer : <code>delete from public.team where user_id = (select id from auth.users where email = '…');</code></td></tr>
+    <tr><td>Changer les règles des points</td><td><code>CONFIG.points</code> (site) et <code>CFG</code> (staff)</td><td>Mettre les mêmes valeurs aux deux endroits</td></tr>
+    <tr><td>Supprimer les données d'un client qui le demande</td><td>Supabase › Authentication › Users</td><td>Le client peut aussi le faire lui-même : <i>Mon profil › Effacer mes données</i></td></tr>
+  </table>
+  <div class="callout info"><b class="t">Supabase gratuit : la mise en pause</b>Un projet gratuit se met en pause après une semaine sans activité. Avec des commandes chaque jour, ça n'arrive pas. Si le snack ferme plus d'une semaine (congés), se connecter au tableau de bord au retour et relancer le projet s'il est en pause.</div>
+  <div class="callout tip"><b class="t">Avant chaque changement important</b>Tester sur son téléphone : passer une commande, l'annuler depuis l'espace personnel. Deux minutes qui évitent une mauvaise surprise en plein rush.</div>
+</section>
+
+<div class="part"><div class="k">Partie 2</div><h2>La visibilité : le faire connaître</h2><p>Une fois le site ouvert : Google, réseaux, contenu, quartier.</p></div>
 
 <!-- 01 -->
 <section id="diagnostic">

@@ -13,7 +13,7 @@ for (const c of ctx.MENU) for (const it of c.items) {
   items[it.id] = { p: r2(it.price), g };
 }
 const A = ctx.ATL, map = k => Object.fromEntries(A[k].map(x => [x.id, r2(x.price || 0)]));
-const atl = { base: map("base"), viande: map("viande"), crud: map("crud"), sauces: map("sauces"), supps: map("supps") };
+const atl = { base: map("base"), viande: { ...map("viande"), ...map("froid") }, crud: map("crud"), sauces: map("sauces"), supps: map("supps") };
 const solo = {}; A.boisson.forEach(x => solo["ab-" + x.id] = r2(x.price)); A.extras.forEach(x => solo["ax-" + x.id] = r2(x.price));
 const cat = { v: new Date().toISOString().slice(0, 10), items, atl, solo };
 const json = JSON.stringify(cat).replace(/'/g, "''");

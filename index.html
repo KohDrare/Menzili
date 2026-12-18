@@ -1168,8 +1168,8 @@ html.dark body{background:var(--bg)}
 .hero .hin{height:100%;display:flex;flex-direction:column;align-items:flex-start;padding:22px 22px 26px}
 .hero .status{background:rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff}
 .hero .hlogo{height:58px;margin-top:22px;filter:drop-shadow(0 4px 14px rgba(0,0,0,.25))}
-.hero .hsub{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;opacity:.85;margin-top:8px}
-.hero h1{margin-top:auto;font-size:clamp(30px,8.6vw,42px);line-height:1.02;font-weight:850;letter-spacing:-.035em;max-width:13ch;text-shadow:0 2px 20px rgba(0,0,0,.25)}
+.hero .hsub{margin-top:auto;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;opacity:.85}
+.hero h1{margin-top:8px;font-size:clamp(30px,8.6vw,42px);line-height:1.02;font-weight:850;letter-spacing:-.035em;max-width:13ch;text-shadow:0 2px 20px rgba(0,0,0,.25)}
 .hero h1 em{font-family:var(--scr);font-style:normal;font-weight:400;letter-spacing:0;color:#ffd2a8;display:inline-block;transform:rotate(-3deg);font-size:1.02em}
 .hcta{margin-top:20px;display:flex;align-items:center;gap:14px;background:#fff;color:var(--bx);font-weight:800;font-size:16.5px;padding:8px 8px 8px 22px;border-radius:40px;box-shadow:0 14px 34px rgba(0,0,0,.28);transition:transform .2s}
 .hcta:active{transform:scale(.97)}
@@ -1266,6 +1266,15 @@ html.dark .atl-top .t b.scr{color:#ffb8a6}
 .prog button.cur,.prog button.done{background:var(--bx)!important}
 .prog button.done{opacity:.45}
 .livep{color:var(--bx)}
+
+/* visuels générés */
+.hero{background:#4a0d1a}
+.hero .hb{object-position:50% 18%;animation:hfloat 7s ease-in-out infinite;transform:none}
+@keyframes hfloat{0%,100%{transform:translateY(0) scale(1.02)}50%{transform:translateY(-10px) scale(1.02)}}
+.hero .hv{background:linear-gradient(180deg,rgba(60,8,20,.55) 0%,rgba(60,8,20,0) 22%,rgba(60,8,20,0) 52%,rgba(46,6,16,.86) 78%,#3a0814 100%)}
+.uv-full{width:calc(100% + 44px);margin:-30px -22px -70px;aspect-ratio:4/5;object-fit:cover;-webkit-mask:linear-gradient(#000 70%,transparent);mask:linear-gradient(#000 70%,transparent);transform:scale(.96);transition:transform .8s var(--ease)}
+.uv.on .uv-full{transform:scale(1);animation:hfloat 6s ease-in-out infinite}
+.uv-full+.uv-tx{position:relative;z-index:2}
 </style>
 </head>
 <body>
@@ -1284,11 +1293,10 @@ html.dark .atl-top .t b.scr{color:#ffb8a6}
 <!-- ================= ACCUEIL ================= -->
 <section class="view on" id="v-accueil">
   <div class="hero">
-    <img class="hb" src="assets/menu/s1.jpg" alt="" fetchpriority="high">
+    <img class="hb" src="assets/gen/hero.webp" alt="" fetchpriority="high">
     <div class="hv"></div>
     <div class="hin">
       <span class="status" id="status"><i></i><span>…</span></span>
-      <img class="hlogo" src="assets/logo-white.png" alt="Menzïli">
       <div class="hsub">Sandwichs maison · Les Marolles</div>
       <h1>La pause mérite mieux qu'un <em>sandwich triste.</em></h1>
       <button class="hcta" data-go="menu">Je commande <span class="ar"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></button>
@@ -1672,7 +1680,7 @@ const OFFERS=[
 const PICKS=["s1","s2","o1","a2","s6","p1"];
 /* « signatures » de l'accueil : chaque sandwich a son univers de couleur et ses ingrédients qui flottent */
 const UNIV=[
-  {id:"s1",c1:"#f08a3c",c2:"#b23c12",ing:["marine","tomate","salade","oignon"]},
+  {id:"s1",c1:"#ad4e1b",c2:"#93340f",img:"assets/gen/sig-s1.webp",ing:["marine","tomate","salade","oignon"]},
   {id:"s2",c1:"#f0b54a",c2:"#b4690f",ing:["pane","fromage","salade","tomate"]},
   {id:"s6",c1:"#a32a44",c2:"#4f0b1b",ing:["viande","merguez","oignon","salade"]},
   {id:"f2",c1:"#e2533f",c2:"#86191b",ing:["thonpiquant","tomate","mais","salade"]},
@@ -1800,8 +1808,8 @@ function renderUniv(){
   const t=$("#utrack"),u=$("#univ");
   const ic=id=>`<svg viewBox="-40 -40 80 80">${ART.icon(id)}</svg>`;
   t.innerHTML=UNIV.map((v,k)=>{const i=ITEMS[v.id];return `<article class="uv" style="--c1:${v.c1};--c2:${v.c2}">
-    <div class="uv-ing">${v.ing.map((x,j)=>`<span class="fi f${j}">${ic(x)}</span>`).join("")}</div>
-    <img class="uv-ph" src="${imgL(v.id)}" alt="" loading="${k?"lazy":"eager"}" decoding="async">
+    ${v.img?`<img class="uv-full" src="${v.img}" alt="" loading="${k?"lazy":"eager"}" decoding="async">`:`<div class="uv-ing">${v.ing.map((x,j)=>`<span class="fi f${j}">${ic(x)}</span>`).join("")}</div>
+    <img class="uv-ph" src="${imgL(v.id)}" alt="" loading="${k?"lazy":"eager"}" decoding="async">`}
     <div class="uv-tx"><span class="uv-k">N°${k+1}${i.tag?` · ${i.tag}`:""}</span><h3>${i.name}</h3><p>${i.desc}</p>
       <div class="uv-f"><b>${fmt(i.price)}</b><button data-i="${v.id}">Je le veux ${I.plus}</button></div></div></article>`}).join("");
   $("#udots").innerHTML=UNIV.map((_,k)=>`<i class="${k?"":"on"}"></i>`).join("");

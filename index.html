@@ -10,7 +10,7 @@
 <meta name="description" content="Snack des Marolles, à deux pas de Saint-Pierre. Offres exclusives, sandwichs sur mesure, à emporter ou livré à ton service.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Kaushan+Script&display=swap" rel="stylesheet">
 <script>(function(){try{var t=JSON.parse(localStorage.getItem("menzili-theme")||"{}"),r=document.documentElement,m=t.mode||"light",d=m==="dark"||(m==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches);if(t.style==="glass")r.classList.add("glass");if(d)r.classList.add("dark")}catch(e){}})()</script>
 <style>
 :root{
@@ -1133,6 +1133,139 @@ html.dark .thm .pv.g b{background:#f26522}
 .thm-mode button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 4px #0000001f}
 html.glass .thm-mode button[aria-pressed=true]{background:var(--lg-sel);box-shadow:inset 1px 1px 0 -.5px rgba(255,255,255,.9),0 2px 8px rgba(0,0,0,.12)}
 
+
+/* =====================================================================
+   REFONTE v3 — crème, bordeaux, touches d'orange (couleurs du logo)
+   Tout est piloté par les variables : changer --bx change l'ambiance.
+   ===================================================================== */
+:root{
+  --bx:#7a1a2e; --bx-d:#561020; --bx-l:#a33a4e; --bx-soft:#f6e4e2;
+  --bg:#fbf4ec; --card:#fffaf5; --soft:#f5e9dd; --fill:#f2e5d8; --fill2:#e9d8c7; --bar:rgba(251,244,236,.88);
+  --ink:#2b1317; --ink2:#5b3a3d; --mute:#9a807a; --line:#efe0d3; --line2:#e2cdbd;
+  --dark:var(--bx); --dark2:var(--bx-l); --or-soft:#fde9dc;
+  --scr:"Kaushan Script",cursive;
+}
+html.dark{
+  --bx:#b3344e; --bx-d:#8c2239; --bx-l:#cc5068; --bx-soft:#3a1820;
+  --bg:#160c0e; --card:#22151a; --soft:#2c1c21; --fill:#33222a; --fill2:#402c34; --bar:rgba(22,12,14,.86);
+  --ink:#f8ece6; --ink2:#e2cfc8; --mute:#a88f8b; --line:#33232a; --line2:#4a333b; --dark:var(--bx);
+}
+.scr{font-family:var(--scr);font-weight:400;letter-spacing:0}
+@media(min-width:700px){html,body{background:#efe3d6}}
+html.dark body{background:var(--bg)}
+
+/* en-tête */
+.hdr{background:var(--bar)}
+.nav{background:var(--soft);box-shadow:none}
+.nav a.on{background:var(--bx);color:#fff}
+.pf{background:var(--soft)!important}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;margin:0 0 6px;height:min(640px,calc(100svh - 120px));min-height:520px;overflow:hidden;border-radius:0 0 38px 38px;color:#fff;isolation:isolate}
+.hero .hb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 70%;transform:scale(1.06);animation:hzoom 14s ease-out both;z-index:-2}
+@keyframes hzoom{from{transform:scale(1.16)}to{transform:scale(1.04)}}
+.hero .hv{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(86,16,32,.92) 0%,rgba(122,26,46,.55) 34%,rgba(122,26,46,.08) 55%,rgba(40,8,14,.72) 82%,rgba(40,8,14,.92) 100%)}
+.hero .hin{height:100%;display:flex;flex-direction:column;align-items:flex-start;padding:22px 22px 26px}
+.hero .status{background:rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff}
+.hero .hlogo{height:58px;margin-top:22px;filter:drop-shadow(0 4px 14px rgba(0,0,0,.25))}
+.hero .hsub{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;opacity:.85;margin-top:8px}
+.hero h1{margin-top:auto;font-size:clamp(30px,8.6vw,42px);line-height:1.02;font-weight:850;letter-spacing:-.035em;max-width:13ch;text-shadow:0 2px 20px rgba(0,0,0,.25)}
+.hero h1 em{font-family:var(--scr);font-style:normal;font-weight:400;letter-spacing:0;color:#ffd2a8;display:inline-block;transform:rotate(-3deg);font-size:1.02em}
+.hcta{margin-top:20px;display:flex;align-items:center;gap:14px;background:#fff;color:var(--bx);font-weight:800;font-size:16.5px;padding:8px 8px 8px 22px;border-radius:40px;box-shadow:0 14px 34px rgba(0,0,0,.28);transition:transform .2s}
+.hcta:active{transform:scale(.97)}
+.hcta .ar{width:40px;height:40px;border-radius:50%;background:var(--bx);color:#fff;display:grid;place-items:center}
+
+/* ---------- PORTES ---------- */
+.scr{font-size:30px;color:var(--bx);line-height:1.1}
+h2.scr{padding:22px 22px 8px;transform:rotate(-1.5deg);transform-origin:left}
+html.dark h2.scr{color:#ffb8a6}
+.doors{display:grid;gap:12px;padding:4px 16px}
+.door{position:relative;height:132px;border-radius:26px;overflow:hidden;text-align:left;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:18px 20px;box-shadow:0 12px 28px rgba(86,16,32,.16);transition:transform .2s var(--ease)}
+.door:active{transform:scale(.98)}
+.door .dt{position:relative;font-size:22px;font-weight:850;letter-spacing:-.03em;line-height:1.05;text-shadow:0 2px 12px rgba(0,0,0,.25);max-width:62%}
+.door small{position:relative;font-size:12.5px;font-weight:650;opacity:.85;margin-top:5px}
+.door .da{position:absolute;right:16px;bottom:16px;width:38px;height:38px;border-radius:50%;background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.18)}
+.door .da::after{content:"";position:absolute;inset:0;background:var(--bx);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8h10M9 4l4 4-4 4' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8h10M9 4l4 4-4 4' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.door.d1 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.door.d1::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(60,10,20,.82),rgba(60,10,20,.15) 75%)}
+.door.d2{background:radial-gradient(90% 120% at 100% 0%,#ffcf7a,transparent 60%),linear-gradient(120deg,#f08a3c,#d8582a)}
+.door.d2 svg{position:absolute;right:-28px;top:-6px;width:210px;height:auto;overflow:visible;filter:drop-shadow(0 10px 14px rgba(90,30,0,.3))}
+.door.d2 .da::after{background:#d8582a}
+.door.d3{background:linear-gradient(135deg,var(--bx-l),var(--bx-d));height:146px}
+.door.d3 .sky{position:absolute;left:0;right:0;bottom:0;width:100%;height:46px;color:rgba(0,0,0,.22)}
+.door.d3 .pin{position:absolute;right:26px;top:18px;width:34px;height:34px;color:#ffd2a8;animation:pin 2.6s ease-in-out infinite}
+@keyframes pin{50%{transform:translateY(-6px)}}
+
+/* ---------- SIGNATURES (un univers par sandwich) ---------- */
+.univ{--c1:#f08a3c;--c2:#b23c12;margin:26px 0 6px;padding:2px 0 22px;color:#fff;background:radial-gradient(90% 60% at 50% 0%,rgba(255,255,255,.22),transparent 70%),linear-gradient(160deg,var(--c1),var(--c2));transition:background .6s;border-radius:38px;position:relative;overflow:hidden}
+.univ .uh{display:flex;align-items:baseline;justify-content:space-between;padding-right:22px}
+.univ h2.scr{color:#fff}
+.univ .uh span{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.75}
+.utrack{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.utrack::-webkit-scrollbar{display:none}
+.uv{flex:none;width:100%;scroll-snap-align:center;position:relative;padding:6px 22px 0;display:flex;flex-direction:column}
+.uv-ph{width:86%;aspect-ratio:3/2;object-fit:cover;border-radius:28px;margin:4px auto 0;box-shadow:0 26px 40px rgba(0,0,0,.32);transform:rotate(-3deg) scale(.94);transition:transform .6s var(--ease);position:relative;z-index:1}
+.uv.on .uv-ph{transform:rotate(-2deg) scale(1)}
+.uv-ing{position:absolute;inset:0;pointer-events:none;z-index:2}
+.uv-ing .fi{position:absolute;width:64px;height:64px;filter:drop-shadow(0 8px 8px rgba(0,0,0,.25));animation:flo 5s ease-in-out infinite}
+.uv-ing .fi svg{width:100%;height:100%}
+.uv-ing .f0{left:4%;top:8px;animation-delay:-1s}.uv-ing .f1{right:4%;top:22px;width:56px;height:56px;animation-delay:-2.4s}
+.uv-ing .f2{left:10%;top:190px;width:50px;height:50px;animation-delay:-3.1s}.uv-ing .f3{right:9%;top:178px;width:60px;height:60px;animation-delay:-.4s}
+@keyframes flo{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-12px) rotate(8deg)}}
+.uv-tx{padding:20px 2px 0}
+.uv-k{font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
+.uv-tx h3{font-family:var(--scr);font-weight:400;font-size:38px;line-height:1.05;margin-top:4px}
+.uv-tx p{font-size:14.5px;opacity:.88;margin-top:4px;max-width:30ch}
+.uv-f{display:flex;align-items:center;justify-content:space-between;margin-top:14px}
+.uv-f b{font-size:26px;font-weight:850;letter-spacing:-.03em}
+.uv-f button{display:flex;align-items:center;gap:8px;background:#fff;color:var(--c2);font-weight:800;font-size:15px;padding:12px 18px;border-radius:30px;box-shadow:0 8px 20px rgba(0,0,0,.2)}
+.uv-f button svg{width:15px;height:15px}
+.udots{display:flex;justify-content:center;gap:6px;margin-top:18px}
+.udots i{width:6px;height:6px;border-radius:6px;background:rgba(255,255,255,.45);transition:width .3s,background .3s}
+.udots i.on{width:20px;background:#fff}
+@media(prefers-reduced-motion:reduce){.uv-ing .fi,.door.d3 .pin,.hero .hb{animation:none}}
+
+/* offres, preuve, footer */
+.sec-h h2{color:var(--ink)}
+.offer{background:var(--bx)}
+.proof{background:var(--card);border:1px solid var(--line)}
+.ft{background:var(--bx-d);color:#f3d9d6}
+
+/* ---------- CARTE ---------- */
+.mhead h1{font-family:var(--scr);font-weight:400;letter-spacing:0;color:var(--bx);font-size:44px}
+html.dark .mhead h1{color:#ffb8a6}
+.pills a.on{background:var(--bx);color:#fff}
+.msec h2{color:var(--ink)}
+.list.big{display:grid;grid-template-columns:1fr;gap:14px;background:none!important;box-shadow:none!important;padding:0!important;margin-top:12px}
+.list.big .row{display:grid;grid-template-columns:1fr auto;grid-template-areas:"m m" "t a";background:var(--card);border-radius:26px;padding:0 0 16px;overflow:hidden;box-shadow:0 10px 26px rgba(86,16,32,.08);border:1px solid var(--line);gap:0}
+.list.big .row::after,.list.big .row::before{display:none!important}
+.list.big .row .media{display:contents}
+.list.big .row .ph{grid-area:m;width:100%!important;height:auto!important;aspect-ratio:16/9;border-radius:0!important;overflow:hidden;display:block;background:var(--fill)}
+.list.big .row .ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
+.list.big .row:active .ph img{transform:scale(1.04)}
+.list.big .row .txt{grid-area:t;padding:14px 8px 0 18px}
+.list.big .row h3{font-size:19px;font-weight:800;letter-spacing:-.02em}
+.list.big .row .add{grid-area:a;position:static!important;align-self:end;margin:0 16px 0 0;width:44px!important;height:44px!important;border-radius:50%!important;background:var(--bx)!important;color:#fff!important;display:grid;place-items:center;box-shadow:0 6px 14px rgba(122,26,46,.3)!important}
+.list.big .row.in .add{background:var(--or)!important}
+.list.big .row .pr{color:var(--bx);font-weight:800;font-size:16px}
+html.dark .list.big .row .pr{color:#ffb8a6}
+@media(min-width:1024px){.list.big{grid-template-columns:repeat(3,1fr)}}
+
+/* ---------- ATELIER ---------- */
+.atl{background:radial-gradient(80% 50% at 50% 30%,#fff6ea,transparent 70%),var(--bg)}
+html.dark .atl{background:radial-gradient(80% 50% at 50% 30%,#2e1a1f,transparent 70%),var(--bg)}
+.atl-top .t b.scr{font-size:30px;color:var(--bx);line-height:1}
+html.dark .atl-top .t b.scr{color:#ffb8a6}
+.stage svg{aspect-ratio:400/395;width:min(96vw,calc(100svh - 420px) * 1.01,520px)}
+.lyw{transform-box:fill-box;transform-origin:50% 50%}
+.stage .lyw{transition:transform .6s cubic-bezier(.3,1.35,.5,1)}
+.stage svg.closed .lyw{transition:transform .55s cubic-bezier(.6,0,.4,1)}
+.panel{background:var(--card);border-top:1px solid var(--line)}
+.oc.sel .bub{box-shadow:0 0 0 2.5px var(--bx),0 6px 14px rgba(122,26,46,.22)!important}
+.oc .ck{background:var(--bx)!important}
+.prog button.cur,.prog button.done{background:var(--bx)!important}
+.prog button.done{opacity:.45}
+.livep{color:var(--bx)}
 </style>
 </head>
 <body>
@@ -1150,36 +1283,37 @@ html.glass .thm-mode button[aria-pressed=true]{background:var(--lg-sel);box-shad
 
 <!-- ================= ACCUEIL ================= -->
 <section class="view on" id="v-accueil">
-  <div id="liveOrder"></div>
-  <div class="hello">
-    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><div class="eyebrow"><span class="dots"><i></i><i></i></span>Les Marolles</div><span class="status" id="status"><i></i><span>…</span></span></div>
-    <h1>On rouvre<em>!</em><br>Et ça se fête.</h1>
-    <p>Commande en deux minutes, prêt en quinze. Ou livré à ton service à Saint-Pierre.</p>
+  <div class="hero">
+    <img class="hb" src="assets/menu/s1.jpg" alt="" fetchpriority="high">
+    <div class="hv"></div>
+    <div class="hin">
+      <span class="status" id="status"><i></i><span>…</span></span>
+      <img class="hlogo" src="assets/logo-white.png" alt="Menzïli">
+      <div class="hsub">Sandwichs maison · Les Marolles</div>
+      <h1>La pause mérite mieux qu'un <em>sandwich triste.</em></h1>
+      <button class="hcta" data-go="menu">Je commande <span class="ar"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></button>
+    </div>
   </div>
+  <div id="liveOrder"></div>
+
+  <h2 class="scr">À toi de choisir</h2>
+  <div class="doors">
+    <button class="door d1" data-go="menu"><img src="assets/menu/s2.jpg" alt="" loading="lazy"><span class="dt">Nos incontournables</span><span class="da"></span></button>
+    <button class="door d2" data-go="atelier"><svg viewBox="0 -60 400 380" id="atlTeaser"></svg><span class="dt">Compose<br>ton sandwich</span><span class="da"></span></button>
+    <button class="door d3" data-go="infos"><svg class="sky" viewBox="0 0 400 70" preserveAspectRatio="none"><path d="M0 70V48h18V36h10v-8h6v8h10v12h14V30l9-10 9 10v18h12V40h16v-6h8v6h12v30h10V24h6v-9h4v9h6v46h12V44h22V30h4v-8h4v8h4v14h18v-6h20v-14l8-8 8 8v14h14V40h20v10h12V28h8l4-8 4 8h8v42h12V46h26v24z" fill="currentColor"/></svg>
+      <span class="pin"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 22s-7-6.4-7-12a7 7 0 0 1 14 0c0 5.6-7 12-7 12zm0-9.2a2.8 2.8 0 1 0 0-5.6 2.8 2.8 0 0 0 0 5.6z"/></svg></span>
+      <span class="dt">Commander pour<br>Saint-Pierre</span><small id="spLine">−10 % personnel · avant 10:30</small><span class="da"></span></button>
+  </div>
+
+  <section class="univ" id="univ">
+    <div class="uh"><h2 class="scr">Les signatures</h2><span>Fais glisser</span></div>
+    <div class="utrack" id="utrack"></div>
+    <div class="udots" id="udots"></div>
+  </section>
+
+  <div class="sec-h"><h2>Uniquement sur le site</h2></div>
   <div class="offers" id="offers"></div>
   <div class="pager" id="pager"></div>
-
-  <div class="sec-h"><h2>La carte</h2><a href="#menu">Tout voir</a></div>
-  <div class="cats" id="homeCats"></div>
-
-  <div class="sec-h"><h2>Les incontournables</h2></div>
-  <div class="picks" id="picks"></div>
-
-  <button class="atl-card" data-go="atelier">
-    <div class="tx">
-      <div class="eyebrow"><span class="dots"><i></i><i></i></span>L'Atelier</div>
-      <h3>Ton sandwich,<br>à ta façon.</h3>
-      <p>Pain, viande, crudités, sauces : compose-le ingrédient par ingrédient.</p>
-      <span class="go">Composer <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
-    </div>
-    <svg viewBox="0 0 400 400" id="atlTeaser"></svg>
-  </button>
-
-  <button class="sp-card" data-go="infos">
-    <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/></svg></span>
-    <span><h3>Tu travailles à Saint-Pierre ?</h3><p>On livre directement à ton service. Commande le matin, mange à midi.</p>
-      <span class="chips"><span id="spDisc">−10 % personnel</span><span id="spCut">avant 10:30</span><span>Livraison offerte</span></span></span>
-  </button>
 
   <div class="proof">
     <b>4,8</b><span class="st"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.3l6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.3l6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.3l6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.3l6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.3l6.6-.8z"/></svg></span><span>sur 58 avis Google</span>
@@ -1213,10 +1347,10 @@ html.glass .thm-mode button[aria-pressed=true]{background:var(--lg-sel);box-shad
 <section class="atl" id="atl" aria-label="L'Atelier — sandwich sur mesure">
   <div class="atl-top">
     <button class="bk" id="atlBack" aria-label="Retour"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3L5 8l5 5"/></svg></button>
-    <div class="t"><b>L'Atelier</b><span>Ton sandwich sur mesure</span></div>
+    <div class="t"><b class="scr">Mon Atelier</b><span>Ton sandwich, couche par couche</span></div>
     <button class="rs" id="atlReset" aria-label="Recommencer"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8a5 5 0 1 0 1.5-3.6M3 3v2.5h2.5"/></svg></button>
   </div>
-  <div class="stage" id="stage"><div class="amb" aria-hidden="true"><i class="w1"></i><i class="w2"></i><i class="w3"></i><b class="f1">❄</b><b class="f2">❄</b><b class="f3">❄</b><b class="f4">❄</b><b class="f5">❄</b></div><div class="livep" id="livep"></div><svg viewBox="0 40 400 280" id="stageSvg"></svg></div>
+  <div class="stage" id="stage"><div class="amb" aria-hidden="true"><i class="w1"></i><i class="w2"></i><i class="w3"></i><b class="f1">❄</b><b class="f2">❄</b><b class="f3">❄</b><b class="f4">❄</b><b class="f5">❄</b></div><div class="livep" id="livep"></div><svg viewBox="0 -75 400 395" id="stageSvg"></svg></div>
   <div class="panel" id="atlPanel"></div>
 </section>
 
@@ -1372,13 +1506,18 @@ const ART = (() => {
     const y = opts.y ?? 124, base = AL[sel.base] || sel.base || "pain";
     let o = `<ellipse cx="200" cy="${(y + H - 14).toFixed(0)}" rx="178" ry="16" fill="#3b2410" opacity=".13"/>`;
     o += `<g class="ly" data-k="base">${img(base, y)}</g>`;
+    /* opts.gap : vue « éclatée » — chaque couche flotte au-dessus de la précédente */
+    const g = opts.gap, sq = g ? .62 : 1,
+      wrap = (i, inner, lid) => g == null ? inner : `<g class="lyw" data-i="${i}" style="transform:translateY(${(-g * i).toFixed(1)}px) scaleY(${lid ? 1 : sq})">${inner}</g>`;
+    let i = 0;
     const items = sel.items.flatMap(k => layersOf(k).map(l => [k, l]));
     ORDER.forEach(l => items.filter(([, x]) => x === l).forEach(([k]) =>
-      o += `<g class="ly${k === fresh ? " drop" : ""}" data-k="${k}">${img(l, y)}</g>`));
-    sel.sauces.forEach(s => o += `<g class="ly${s === fresh ? " drop" : ""}" data-k="${s}">${img(s, y)}</g>`);
-    if (opts.lid && LIDS[base]) {
+      o += wrap(++i, `<g class="ly${k === fresh ? " drop" : ""}" data-k="${k}">${img(l, y)}</g>`)));
+    sel.sauces.forEach(s => o += wrap(++i, `<g class="ly${s === fresh ? " drop" : ""}" data-k="${s}">${img(s, y)}</g>`));
+    if (opts.lid === "static" && LIDS[base]) o += wrap(++i, `<g style="filter:drop-shadow(0 6px 5px rgba(59,36,16,.28))">${img(LIDS[base], y - 15)}</g>`, 1);
+    else if (opts.lid && LIDS[base]) {
       const hinge = y + TOP;
-      o += `<g id="lid" data-h="${hinge.toFixed(1)}" data-b="${base}" style="pointer-events:none"><image id="lidImg" x="${X}" y="${y}" width="${W}" height="${H.toFixed(1)}"/></g>`;
+      o += wrap(++i, `<g id="lid" data-h="${hinge.toFixed(1)}" data-b="${base}" style="pointer-events:none"><image id="lidImg" x="${X}" y="${y}" width="${W}" height="${H.toFixed(1)}"/></g>`, 1);
     }
     return o;
   }
@@ -1404,7 +1543,8 @@ const ART = (() => {
   const ALL = ["pain", "pain-dessus", "panini", "panini-dessus", "tortilla", "msemen", "durum", ...ORDER, ...Object.keys(ART_OLD.SAUCE), ...ORDER.map(x => "ic/" + x)];
   let pre = false;
   function preload() { if (pre) return; pre = true; ALL.forEach(id => { const i = new Image(); i.src = SRC(id) }) }
-  return { scene, icon, setLid, preload, SAUCE: ART_OLD.SAUCE };
+  const count = sel => sel.items.flatMap(layersOf).length + sel.sauces.length;
+  return { scene, icon, setLid, preload, count, SAUCE: ART_OLD.SAUCE };
 })();
 
 </script>
@@ -1530,6 +1670,15 @@ const OFFERS=[
   {kick:"Saint-Pierre",title:"Livré à ton service",sub:"Commande avant 10:30 · −10 % personnel · livraison offerte.",img:"a1",light:true,go:{view:"infos"}},
 ];
 const PICKS=["s1","s2","o1","a2","s6","p1"];
+/* « signatures » de l'accueil : chaque sandwich a son univers de couleur et ses ingrédients qui flottent */
+const UNIV=[
+  {id:"s1",c1:"#f08a3c",c2:"#b23c12",ing:["marine","tomate","salade","oignon"]},
+  {id:"s2",c1:"#f0b54a",c2:"#b4690f",ing:["pane","fromage","salade","tomate"]},
+  {id:"s6",c1:"#a32a44",c2:"#4f0b1b",ing:["viande","merguez","oignon","salade"]},
+  {id:"f2",c1:"#e2533f",c2:"#86191b",ing:["thonpiquant","tomate","mais","salade"]},
+  {id:"s5",c1:"#d46a34",c2:"#6d2310",ing:["merguez","poivron","oignon","tomate"]},
+  {id:"f1",c1:"#4d9a92",c2:"#1d4c52",ing:["thonmayo","mais","oeuf","salade"]},
+];
 
 /* ATELIER — liste du patron (déc. 2026). Le sandwich = prix de la viande + pain + suppléments ;
    la boisson et les extras deviennent des lignes séparées dans le panier. */
@@ -1641,12 +1790,25 @@ function renderHome(){
   $("#pager").innerHTML=OFFERS.map((_,i)=>`<i class="${i?"":"on"}"></i>`).join("");
   const off=$("#offers");off.onscroll=()=>{const i=Math.round(off.scrollLeft/(off.firstElementChild.offsetWidth+12));[...$("#pager").children].forEach((d,j)=>d.classList.toggle("on",i===j))};
   off.querySelectorAll("[data-of]").forEach(b=>b.onclick=()=>{const g=OFFERS[b.dataset.of].go;if(g.item)openItem(g.item);else go(g.view)});
-  $("#homeCats").innerHTML=MENU.filter(c=>c.id!=="offres").map(c=>`<a class="cat" href="#c-${c.id}"><span class="c"><img src="${imgT(c.items[0].id)}" alt="" loading="lazy"></span>${c.title.replace("Sandwichs froids","Froids").replace("Assiettes & salades","Assiettes")}</a>`).join("");
-  $("#picks").innerHTML=PICKS.map(id=>{const i=ITEMS[id];return `<button class="pick" data-i="${id}"><div class="im"><img src="${imgT(id)}" alt="" loading="lazy">${i.tag&&!i.veg?`<span class="badge">${i.tag}</span>`:""}</div><div class="tx"><b>${i.name}</b><div class="row2"><span class="pr">${fmt(i.price)}</span><span class="plus">${I.plus}</span></div></div></button>`}).join("");
-  $("#picks").querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>openItem(b.dataset.i));
-  $("#atlTeaser").innerHTML=ART.scene({base:"pain",items:["salade","pane","tomate","oignon"],sauces:["samourai"]});
+  renderUniv();
+  $("#atlTeaser").innerHTML=ART.scene({base:"pain",items:["salade","pane","tomate","oignon"],sauces:["samourai"]},null,{y:150,lid:"static",gap:40});
   document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
-  $("#spDisc").textContent=`−${Math.round(CONFIG.staffDiscount*100)} % personnel`;$("#spCut").textContent=`Commande avant ${CONFIG.delivery.cutoff}`;
+  $("#spLine").textContent=`−${Math.round(CONFIG.staffDiscount*100)} % personnel · avant ${CONFIG.delivery.cutoff}`;
+}
+
+function renderUniv(){
+  const t=$("#utrack"),u=$("#univ");
+  const ic=id=>`<svg viewBox="-40 -40 80 80">${ART.icon(id)}</svg>`;
+  t.innerHTML=UNIV.map((v,k)=>{const i=ITEMS[v.id];return `<article class="uv" style="--c1:${v.c1};--c2:${v.c2}">
+    <div class="uv-ing">${v.ing.map((x,j)=>`<span class="fi f${j}">${ic(x)}</span>`).join("")}</div>
+    <img class="uv-ph" src="${imgL(v.id)}" alt="" loading="${k?"lazy":"eager"}" decoding="async">
+    <div class="uv-tx"><span class="uv-k">N°${k+1}${i.tag?` · ${i.tag}`:""}</span><h3>${i.name}</h3><p>${i.desc}</p>
+      <div class="uv-f"><b>${fmt(i.price)}</b><button data-i="${v.id}">Je le veux ${I.plus}</button></div></div></article>`}).join("");
+  $("#udots").innerHTML=UNIV.map((_,k)=>`<i class="${k?"":"on"}"></i>`).join("");
+  const set=k=>{const v=UNIV[k];u.style.setProperty("--c1",v.c1);u.style.setProperty("--c2",v.c2);[...$("#udots").children].forEach((d,j)=>d.classList.toggle("on",j===k));[...t.children].forEach((a,j)=>a.classList.toggle("on",j===k))};
+  set(0);
+  t.onscroll=()=>{const k=Math.max(0,Math.min(UNIV.length-1,Math.round(t.scrollLeft/t.clientWidth)));if(k!==u._k){u._k=k;set(k)}};
+  t.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>openItem(b.dataset.i));
 }
 
 /* =====================================================================
@@ -1656,8 +1818,8 @@ function renderMenu(){
   $("#pills").innerHTML=MENU.map((c,i)=>`<a href="#c-${c.id}" data-c="${c.id}" class="${i?"":"on"}">${c.title}</a>`).join("");
   $("#menuList").innerHTML=MENU.map(c=>`<section class="msec" id="c-${c.id}"><h2>${c.title}</h2>${c.hint?`<p class="hint">${c.hint}</p>`:""}
     ${c.id==="chauds"?`<button class="atl-row" data-go="atelier">${miniArt({base:"pain",items:["salade","marine","tomate"],sauces:["andalouse"]})}<span><b>Compose le tien</b><span>L'Atelier : sur mesure, ingrédient par ingrédient</span></span><span class="ar">${I.arrow}</span></button>`:""}
-    <div class="list">${c.items.map(i=>`<button class="row" data-i="${i.id}"><div class="txt"><h3>${i.name}${i.tag?`<span class="tag ${i.veg?"v":i.x?"ex":""}">${i.tag}</span>`:""}</h3>${i.desc?`<p>${i.desc}</p>`:""}<div class="pr">${fmt(i.price)}${i.was?`<s>${fmt(i.was)}</s>`:""}</div></div>
-      <span class="media"><span class="ph${i.svg?" ph-can":""}">${i.svg?can(BOISSONS.find(b=>b.id===i.svg)):`<img src="${imgT(i.id)}" alt="" loading="lazy" decoding="async" width="100" height="100">`}</span><span class="add" aria-hidden="true">${I.plus}</span></span></button>`).join("")}</div></section>`).join("");
+    <div class="list${c.id==="boissons"?"":" big"}">${c.items.map(i=>`<button class="row" data-i="${i.id}"><div class="txt"><h3>${i.name}${i.tag?`<span class="tag ${i.veg?"v":i.x?"ex":""}">${i.tag}</span>`:""}</h3>${i.desc?`<p>${i.desc}</p>`:""}<div class="pr">${fmt(i.price)}${i.was?`<s>${fmt(i.was)}</s>`:""}</div></div>
+      <span class="media"><span class="ph${i.svg?" ph-can":""}">${i.svg?can(BOISSONS.find(b=>b.id===i.svg)):`<img src="${c.id==="boissons"?imgT(i.id):imgL(i.id)}" alt="" loading="lazy" decoding="async">`}</span><span class="add" aria-hidden="true">${I.plus}</span></span></button>`).join("")}</div></section>`).join("");
   $("#menuList").querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>openItem(b.dataset.i));
   $("#menuList").querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
   $("#pills").querySelectorAll("a").forEach(a=>a.onclick=e=>{e.preventDefault();scrollToCat(a.dataset.c)});
@@ -1693,10 +1855,14 @@ function renderStatus(){const s=openState();$("#status").classList.toggle("close
    ===================================================================== */
 let A;
 const LID_OPEN=-.72;
-const atlReset=()=>{A={step:0,temp:null,base:"sandwich",viande:null,crud:[],sauces:[],supps:[],boisson:null,extras:[],qty:1,lid:LID_OPEN,closing:false}};atlReset();
+/* refonte : la pile flotte (vue éclatée) puis se referme à la fin */
+const EXPLODE=true;
+const atlGap=()=>{const n=ART.count(atlSel())+1;return Math.max(14,Math.min(48,230/n))};
+function atlCompress(){document.querySelectorAll("#stageSvg .lyw").forEach(g=>g.style.transform="translateY(0px) scaleY(1)")}
+const atlReset=()=>{A={step:0,temp:null,base:"sandwich",viande:null,crud:[],sauces:[],supps:[],boisson:null,extras:[],qty:1,lid:EXPLODE?1:LID_OPEN,closing:false}};atlReset();
 let lidRaf;
 function syncLid(){
-  const to=A.closing&&atlHasLid()?1:LID_OPEN;if(A.lid===to)return;
+  const to=EXPLODE||A.closing&&atlHasLid()?1:LID_OPEN;if(A.lid===to)return;
   const from=A.lid,t0=performance.now(),dur=to>0?720:520;cancelAnimationFrame(lidRaf);
   const ease=t=>1-Math.pow(1-t,3);
   const tick=now=>{const t=Math.min(1,(now-t0)/dur);let v=from+(to-from)*ease(t);
@@ -1723,7 +1889,7 @@ const atlHasLid=()=>A.base==="sandwich"||A.base==="panini";
 function atlPrice(){let p=A.viande?fid("viande",A.viande).price:0;p+=fid("base",A.base).price;A.supps.forEach(e=>p+=fid("supps",e).price);return p}
 function atlTotal(){let p=atlPrice();if(A.boisson)p+=fid("boisson",A.boisson).price;A.extras.forEach(e=>p+=fid("extras",e).price);return p}
 function atlSel(){return{base:A.base,items:[A.viande,...A.crud,...A.supps].filter(Boolean),sauces:A.sauces}}
-function drawStage(fresh){$("#stageSvg").innerHTML=ART.scene(atlSel(),fresh,{y:150,lid:true});ART.setLid(A.lid);$("#livep").innerHTML=A.viande?fmt(atlTotal()):`<small>dès</small>${fmt(isCold()?5:6.5)}`;ambiance()}
+function drawStage(fresh){$("#stageSvg").innerHTML=ART.scene(atlSel(),fresh,{y:150,lid:true,gap:EXPLODE?(A.closing?0:atlGap()):null});ART.setLid(A.lid);$("#livep").innerHTML=A.viande?fmt(atlTotal()):`<small>dès</small>${fmt(isCold()?5:6.5)}`;ambiance()}
 function openAtelier(){
   $("#atl").classList.add("on");document.documentElement.style.overflow="hidden";
   ART.preload();drawStage();drawPanel();
@@ -1775,8 +1941,9 @@ function drawPanel(){
     const lbl=()=>{$("#aqv").textContent=A.qty;$("#atlAdd").textContent=`Ajouter · ${fmt(atlTotal()*A.qty)}`};
     $("#aqm").onclick=()=>{if(A.qty>1){A.qty--;lbl()}};$("#aqp").onclick=()=>{A.qty++;lbl()};
     $("#atlAdd").onclick=()=>{if(A.closing)return;
-      if(!atlHasLid()){addCreation();return}
-      A.closing=true;$("#atlAdd").classList.add("dis");$("#stageSvg").classList.add("closed");syncLid();
+      if(!atlHasLid()&&!EXPLODE){addCreation();return}
+      A.closing=true;$("#atlAdd").classList.add("dis");$("#stageSvg").classList.add("closed");
+      if(EXPLODE){atlCompress();setTimeout(()=>{$("#stage").classList.remove("bump");void $("#stage").offsetWidth;$("#stage").classList.add("bump");if(navigator.vibrate)try{navigator.vibrate(12)}catch(e){}},620)}else syncLid();
       setTimeout(addCreation,1150)};
   }
 }

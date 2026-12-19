@@ -1290,6 +1290,14 @@ html.dark .atl-top .t b.scr{color:#ffb8a6}
 .psh{position:absolute;bottom:6px;left:50%;width:min(70%,380px);height:22px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(60,20,10,.22),transparent);pointer-events:none}
 .fly img{width:100%;height:100%;object-fit:contain}
 @media(prefers-reduced-motion:reduce){.pl img{animation:none!important}}
+
+.pmini{position:relative;display:block}
+.pmini img{position:absolute;left:0;width:100%;height:auto;filter:drop-shadow(0 4px 5px rgba(60,20,10,.2))}
+.atl-row .pmini{width:72px;height:64px;flex:none}
+.to-atl .pmini{width:52px;height:46px;flex:none}
+#atlTeaser{position:absolute;right:-6px;top:6px;width:190px;height:122px}
+#atlTeaser .pmini{width:100%;height:100%}
+#atlTeaser img{filter:drop-shadow(0 8px 10px rgba(90,30,0,.3))}
 </style>
 </head>
 <body>
@@ -1322,7 +1330,7 @@ html.dark .atl-top .t b.scr{color:#ffb8a6}
   <h2 class="scr">À toi de choisir</h2>
   <div class="doors">
     <button class="door d1" data-go="menu"><img src="assets/menu/s2.jpg" alt="" loading="lazy"><span class="dt">Nos incontournables</span><span class="da"></span></button>
-    <button class="door d2" data-go="atelier"><svg viewBox="0 -60 400 380" id="atlTeaser"></svg><span class="dt">Compose<br>ton sandwich</span><span class="da"></span></button>
+    <button class="door d2" data-go="atelier"><span id="atlTeaser"></span><span class="dt">Compose<br>ton sandwich</span><span class="da"></span></button>
     <button class="door d3" data-go="infos"><svg class="sky" viewBox="0 0 400 70" preserveAspectRatio="none"><path d="M0 70V48h18V36h10v-8h6v8h10v12h14V30l9-10 9 10v18h12V40h16v-6h8v6h12v30h10V24h6v-9h4v9h6v46h12V44h22V30h4v-8h4v8h4v14h18v-6h20v-14l8-8 8 8v14h14V40h20v10h12V28h8l4-8 4 8h8v42h12V46h26v24z" fill="currentColor"/></svg>
       <span class="pin"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 22s-7-6.4-7-12a7 7 0 0 1 14 0c0 5.6-7 12-7 12zm0-9.2a2.8 2.8 0 1 0 0-5.6 2.8 2.8 0 0 0 0 5.6z"/></svg></span>
       <span class="dt">Commander pour<br>Saint-Pierre</span><small id="spLine">−10 % personnel · avant 10:30</small><span class="da"></span></button>
@@ -1641,7 +1649,7 @@ const HOT=[FORMAT,SAUCES,CRUD,SUPPL];
 
 const MENU=[
   {id:"offres",title:"Offres",hint:"Uniquement sur le site.",items:[
-    {id:"m1",img:"s2",name:"Offre de réouverture",desc:"Un sandwich au choix + portion de patates + soft.",price:11,was:12,tag:"Exclusif site",x:true,
+    {id:"m1",name:"Offre de réouverture",desc:"Un sandwich au choix + portion de patates + soft.",price:11,was:12,tag:"Exclusif site",x:true,
      groups:[{id:"sand",label:"Ton sandwich",type:"single",required:true,options:[o("Poulet mariné"),o("Poulet pané"),o("Merguez",.5),o("Viande",1),o("Poisson pané",1),o("Mixte",1)]},FORMAT,SAUCES,SOFT]},
   ]},
   {id:"chauds",title:"Sandwichs",hint:"Préparés minute, bien garnis.",items:[
@@ -1688,7 +1696,7 @@ const MENU=[
 
 /* OFFRES en grand sur l'accueil — À VALIDER avec le patron */
 const OFFERS=[
-  {kick:"Exclusif site",title:"Offre de réouverture",sub:"Sandwich au choix + patates + soft.",price:11,was:12,img:"s2",go:{item:"m1"}},
+  {kick:"Exclusif site",title:"Offre de réouverture",sub:"Sandwich au choix + patates + soft.",price:11,was:12,img:"m1",go:{item:"m1"}},
   {kick:"Nouveau",title:"L'Atelier",sub:"Compose ton sandwich, ingrédient par ingrédient.",atelier:true,go:{view:"atelier"}},
   {kick:"Saint-Pierre",title:"Livré à ton service",sub:"Commande avant 10:30 · −10 % personnel · livraison offerte.",img:"a1",light:true,go:{view:"infos"}},
 ];
@@ -1696,11 +1704,11 @@ const PICKS=["s1","s2","o1","a2","s6","p1"];
 /* « signatures » de l'accueil : chaque sandwich a son univers de couleur et ses ingrédients qui flottent */
 const UNIV=[
   {id:"s1",c1:"#ad4e1b",c2:"#93340f",img:"assets/gen/sig-s1.webp",ing:["marine","tomate","salade","oignon"]},
-  {id:"s2",c1:"#f0b54a",c2:"#b4690f",ing:["pane","fromage","salade","tomate"]},
-  {id:"s6",c1:"#a32a44",c2:"#4f0b1b",ing:["viande","merguez","oignon","salade"]},
-  {id:"f2",c1:"#e2533f",c2:"#86191b",ing:["thonpiquant","tomate","mais","salade"]},
-  {id:"s5",c1:"#d46a34",c2:"#6d2310",ing:["merguez","poivron","oignon","tomate"]},
-  {id:"f1",c1:"#4d9a92",c2:"#1d4c52",ing:["thonmayo","mais","oeuf","salade"]},
+  {id:"s2",c1:"#8e5820",c2:"#b07a3c",img:"assets/gen/sig-s2.webp",ing:["pane","fromage","salade","tomate"]},
+  {id:"s6",c1:"#3b0615",c2:"#4a0a1a",img:"assets/gen/sig-s6.webp",ing:["viande","merguez","oignon","salade"]},
+  {id:"f2",c1:"#7d1511",c2:"#8a1d17",img:"assets/gen/sig-f2.webp",ing:["thonpiquant","tomate","mais","salade"]},
+  {id:"s5",c1:"#7e2b14",c2:"#8e3519",img:"assets/gen/sig-s5.webp",ing:["merguez","poivron","oignon","tomate"]},
+  {id:"f1",c1:"#10616c",c2:"#146670",img:"assets/gen/sig-f1.webp",ing:["thonmayo","mais","oeuf","salade"]},
 ];
 
 /* ATELIER — liste du patron (déc. 2026). Le sandwich = prix de la viande + pain + suppléments ;
@@ -1748,14 +1756,14 @@ const TEMP_IC={
    La pile flotte (vue éclatée) pendant la composition, puis se referme.
    Pour ajouter un ingrédient : déposer son .webp et son ratio (hauteur/largeur) dans PH_R.
    ===================================================================== */
-const PH_R={"andalouse": 0.209, "marine": 0.205, "pain-dessus": 0.307, "pain": 0.24, "salade": 0.243};
+const PH_R={"andalouse": 0.209, "boulette": 0.137, "carotte": 0.19, "club": 0.203, "cordonbleu": 0.29, "croquette": 0.169, "durum": 0.369, "feta": 0.19, "fromage": 0.219, "hamburger": 0.35, "kefta": 0.239, "ketchup": 0.226, "mais": 0.113, "marine": 0.206, "mayo": 0.33, "merguez": 0.271, "msemen": 0.337, "oeuf": 0.124, "oignon": 0.144, "oignonfrit": 0.214, "olive": 0.169, "pain-dessus": 0.308, "pain": 0.24, "pane": 0.139, "panini-dessus": 0.329, "panini": 0.298, "patate": 0.192, "poisson": 0.139, "poivron": 0.161, "pouletfroid": 0.171, "salade": 0.243, "samourai": 0.311, "thonmayo": 0.191, "thonpiquant": 0.222, "tomate": 0.212, "tortilla": 0.148};
 const PH=(()=>{
   const SRC=id=>`assets/atelier/photo/${id}.webp`;
   /* sauces : 4 photos, les autres sont recolorées */
   const SAUCE={mayo:["mayo",""],blanche:["mayo","sepia(.12)"],tartare:["mayo","sepia(.35) hue-rotate(35deg)"],
     andalouse:["andalouse",""],cocktail:["andalouse","hue-rotate(-28deg) saturate(.75) brightness(1.12)"],algerienne:["andalouse","hue-rotate(-10deg) saturate(1.25)"],
     brasil:["andalouse","hue-rotate(18deg) saturate(1.3)"],americaine:["andalouse","hue-rotate(-14deg) brightness(.95)"],
-    ketchup:["ketchup",""],harissa:["ketchup","brightness(.78) saturate(1.35)"],pilipili:["ketchup","hue-rotate(8deg) brightness(.88)"],samourai:["samourai",""]};
+    ketchup:["ketchup",""],harissa:["ketchup","brightness(.78) saturate(1.35)"],pilipili:["ketchup","hue-rotate(8deg) brightness(.88)"],samourai:["samourai","saturate(1.25) hue-rotate(-8deg) brightness(.95)"]};
   const BASE={sandwich:["pain","pain-dessus"],panini:["panini","panini-dessus"],durum:["durum",null],msemen:["msemen",null]};
   const ORDER=["salade","marine","pane","cordonbleu","hamburger","poisson","merguez","kefta","boulette","pouletfroid","thonmayo","thonpiquant","club",
     "fromage","oeuf","patate","croquette","tortilla","tomate","oignon","poivron","mais","carotte","feta","olive","oignonfrit"];
@@ -1770,7 +1778,7 @@ const PH=(()=>{
   }
   let cur=[],el=null;
   function render(box,sel,fresh){
-    el=box;const L=layers(sel),key=L.map(l=>l.k+l.img).join();
+    el=box;watch(box);const L=layers(sel),key=L.map(l=>l.k+l.img).join();
     if(box.dataset.key!==key){
       box.dataset.key=key;
       box.innerHTML=`<div class="pst">${L.map((l,i)=>`<div class="pl${l.k===fresh?" drop":""}" data-k="${l.k}" style="z-index:${i+1}"><img src="${SRC(l.img)}" alt="" style="--d:${(-i*.7).toFixed(1)}s${l.f?`;filter:${l.f}`:""}" draggable="false"></div>`).join("")}</div><div class="psh"></div>`;
@@ -1780,7 +1788,7 @@ const PH=(()=>{
   /* positions : vue éclatée (écarts) ou refermée (les couches se posent les unes sur les autres) */
   function layout(closed){
     if(!el||!cur.length)return;
-    const st=el.parentNode,W=Math.min(st.clientWidth*.86,460),H=st.clientHeight-40;
+    const st=el.parentNode,W=Math.min(st.clientWidth*.86,460),H=st.clientHeight-62;
     const hs=cur.map(l=>PH_R[l.img]*W),n=cur.length;
     const c=(i,g)=>closed?hs[i]*(i===0?.5:l2(cur[i])):hs[i]*.5+g;
     const l2=l=>/^(salade|tomate|oignon|mais|carotte|feta|olive|oignonfrit|poivron)$/.test(l.k)||SAUCE[l.k]?.22:.36;
@@ -1792,10 +1800,13 @@ const PH=(()=>{
     [...pst.children].forEach((d,i)=>d.style.transform=`translateY(${(-off[i]).toFixed(1)}px)`);
     el.classList.toggle("closed",!!closed);
   }
-  function icon(id){const i=imgOf(id);if(!has(i))return null;const r=PH_R[i],w=118,h=w*r;
+  function icon(id){const i=imgOf(id);if(!has(i))return null;const r=PH_R[i],w=Math.min(150,62/r),h=w*r;
     return `<image href="${SRC(i)}" x="${-w/2}" y="${(-h/2).toFixed(1)}" width="${w}" height="${h.toFixed(1)}"${SAUCE[id]&&SAUCE[id][1]?` style="filter:${SAUCE[id][1]}"`:""}/>`}
   const src=id=>{const i=imgOf(id);return has(i)?SRC(i):null};
-  addEventListener("resize",()=>{if(el&&cur.length)layout(el.classList.contains("closed"))});
+  /* la place disponible change avec le panneau du bas : on recalcule */
+  let ro;const relayout=()=>{if(el&&cur.length)layout(el.classList.contains("closed"))};
+  addEventListener("resize",relayout);
+  const watch=box=>{if(ro||!window.ResizeObserver)return;ro=new ResizeObserver(relayout);ro.observe(box.parentNode)};
   return {render,layout,icon,src,has:id=>has(imgOf(id))};
 })();
 function atlIcon(k,x){
@@ -1822,7 +1833,9 @@ const I={
   arrow:'<svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>',
   hosp:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/></svg>',
 };
-const miniArt=(sel,vb="0 100 400 200")=>`<svg class="mini" viewBox="${vb}">${ART.scene(sel)}</svg>`;
+/* petite pile photo (aperçus) : pain, garnitures, sauces, pain du dessus, légèrement écartés */
+const miniArt=sel=>{const L=["pain",...sel.items,...(sel.sauces||[]),"pain-dessus"].map(x=>PH.src(x)?x:null).filter(Boolean);
+  return `<span class="mini pmini">${L.map((x,i)=>`<img src="${PH.src(x)}" alt="" style="bottom:${(i*68/Math.max(1,L.length-1)).toFixed(1)}%;z-index:${i+1}">`).join("")}</span>`};
 let S={mode:"emporter",staff:false,cart:[]};
 try{const s=JSON.parse(localStorage.getItem("menzili-v3")||"null");if(s&&Array.isArray(s.cart))S={...S,...s};}catch(e){}
 const save=()=>{try{localStorage.setItem("menzili-v3",JSON.stringify(S))}catch(e){}};
@@ -1870,7 +1883,7 @@ function renderHome(){
   const off=$("#offers");off.onscroll=()=>{const i=Math.round(off.scrollLeft/(off.firstElementChild.offsetWidth+12));[...$("#pager").children].forEach((d,j)=>d.classList.toggle("on",i===j))};
   off.querySelectorAll("[data-of]").forEach(b=>b.onclick=()=>{const g=OFFERS[b.dataset.of].go;if(g.item)openItem(g.item);else go(g.view)});
   renderUniv();
-  $("#atlTeaser").innerHTML=ART.scene({base:"pain",items:["salade","pane","tomate","oignon"],sauces:["samourai"]},null,{y:150,lid:"static",gap:40});
+  $("#atlTeaser").innerHTML=miniArt({items:["salade","marine","tomate","oignon"],sauces:["andalouse"]});
   document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
   $("#spLine").textContent=`−${Math.round(CONFIG.staffDiscount*100)} % personnel · avant ${CONFIG.delivery.cutoff}`;
 }

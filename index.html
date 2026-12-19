@@ -1309,7 +1309,7 @@ html.cpt .pills a.on{background:var(--or);color:#fff}
 .it .itf{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:6px}
 .it .pr{font-weight:850;font-size:16px;color:#ff8a4c;letter-spacing:-.01em}
 .it .pr s{font-size:12px;color:var(--mute);font-weight:500;margin-left:5px}
-.it.wide{grid-column:span 2;flex-direction:row;min-height:150px}
+.it.wide{grid-column:span 2;width:100%;flex-direction:row;min-height:150px}
 .it.wide .im{width:46%;aspect-ratio:auto;flex:none}
 .it.wide .tx{padding:14px}
 .it.wide b{font-size:19px}
@@ -1940,13 +1940,14 @@ const go=v=>{if(location.hash==="#"+v)route();else location.hash=v};
    ACCUEIL
    ===================================================================== */
 /* sandwichs détourés (assets/cut) : composés à partir des couches photo de l'Atelier */
-const CUT=new Set(["s1","s2","s3","s4","s5","s6","s7","s8","s9","f1","f2","f3","f4"]);
+/* les photos de la carte restent les photos d'origine ; les sandwichs détourés ne servent qu'à l'Atelier */
+const CUT=new Set();
 const cutSrc=id=>`assets/cut/${id}.webp`;
 const fromP=c=>Math.min(...MENU.find(x=>x.id===c).items.map(i=>i.price));
 const thumbOf=(id,lazy=true)=>CUT.has(id)?`<img class="ct" src="${cutSrc(id)}" alt="" ${lazy?'loading="lazy"':""}>`:`<img class="ph" src="${imgT(id)}" alt="" ${lazy?'loading="lazy"':""}>`;
 const MOODS=[
-  {c:"chauds",t:"Sandwich chaud",cut:"s1"},
-  {c:"froids",t:"Sandwich froid",cut:"f2",stk:"5 €"},
+  {c:"chauds",t:"Sandwich chaud",img:"s1"},
+  {c:"froids",t:"Sandwich froid",img:"f2",stk:"5 €"},
   {atl:1,t:"Je compose le mien",p:"L'Atelier · tu choisis tout, du pain à la sauce",cut:"hero"},
   {c:"assiettes",t:"Assiette & salade",img:"a2"},
   {c:"pates",t:"Pâtes",img:"p1"},

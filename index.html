@@ -1275,6 +1275,21 @@ html.dark .atl-top .t b.scr{color:#ffb8a6}
 .uv-full{width:calc(100% + 44px);margin:-30px -22px -70px;aspect-ratio:4/5;object-fit:cover;-webkit-mask:linear-gradient(#000 70%,transparent);mask:linear-gradient(#000 70%,transparent);transform:scale(.96);transition:transform .8s var(--ease)}
 .uv.on .uv-full{transform:scale(1);animation:hfloat 6s ease-in-out infinite}
 .uv-full+.uv-tx{position:relative;z-index:2}
+
+/* ---------- Atelier photo ---------- */
+.pstack{position:absolute;inset:44px 0 0;display:flex;align-items:flex-end;justify-content:center;padding-bottom:18px}
+.pst{position:relative;transform-origin:50% 100%;transition:transform .5s var(--ease)}
+.pl{position:absolute;left:0;right:0;bottom:0;transition:transform .7s cubic-bezier(.3,1.3,.5,1)}
+.pl img{display:block;width:100%;height:auto;user-select:none;-webkit-user-drag:none;filter:drop-shadow(0 10px 12px rgba(60,20,10,.18));animation:plf 4.5s ease-in-out var(--d,0s) infinite}
+@keyframes plf{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.pstack.closed .pl{transition:transform .55s cubic-bezier(.6,0,.35,1)}
+.pstack.closed .pl img{animation:none}
+.pl.drop img{animation:pldrop .6s cubic-bezier(.3,1.4,.5,1) both}
+@keyframes pldrop{from{transform:translateY(-140px) rotate(-4deg);opacity:0}to{transform:none;opacity:1}}
+.pl.out{opacity:0;transition:opacity .2s}
+.psh{position:absolute;bottom:6px;left:50%;width:min(70%,380px);height:22px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(60,20,10,.22),transparent);pointer-events:none}
+.fly img{width:100%;height:100%;object-fit:contain}
+@media(prefers-reduced-motion:reduce){.pl img{animation:none!important}}
 </style>
 </head>
 <body>
@@ -1358,7 +1373,7 @@ html.dark .atl-top .t b.scr{color:#ffb8a6}
     <div class="t"><b class="scr">Mon Atelier</b><span>Ton sandwich, couche par couche</span></div>
     <button class="rs" id="atlReset" aria-label="Recommencer"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8a5 5 0 1 0 1.5-3.6M3 3v2.5h2.5"/></svg></button>
   </div>
-  <div class="stage" id="stage"><div class="amb" aria-hidden="true"><i class="w1"></i><i class="w2"></i><i class="w3"></i><b class="f1">❄</b><b class="f2">❄</b><b class="f3">❄</b><b class="f4">❄</b><b class="f5">❄</b></div><div class="livep" id="livep"></div><svg viewBox="0 -75 400 395" id="stageSvg"></svg></div>
+  <div class="stage" id="stage"><div class="amb" aria-hidden="true"><i class="w1"></i><i class="w2"></i><i class="w3"></i><b class="f1">❄</b><b class="f2">❄</b><b class="f3">❄</b><b class="f4">❄</b><b class="f5">❄</b></div><div class="livep" id="livep"></div><div class="pstack" id="stageSvg"></div></div>
   <div class="panel" id="atlPanel"></div>
 </section>
 
@@ -1727,10 +1742,66 @@ const XIC={
 const TEMP_IC={
   chaud:`<svg viewBox="0 0 48 48" fill="none"><path d="M24 4c2 7 10 11 10 22a10 10 0 0 1-20 0c0-5 2-8 4-10 0 4 2 6 4 6-1-7 0-12 2-18z" fill="#f26522"/><path d="M24 25c1 3 5 5 5 9a5 5 0 0 1-10 0c0-3 3-5 5-9z" fill="#ffd166"/></svg>`,
   froid:`<svg viewBox="0 0 48 48" fill="none" stroke="#3b8fd6" stroke-width="3.2" stroke-linecap="round"><path d="M24 5v38M7.5 14.5l33 19M7.5 33.5l33-19"/><path d="M19 8l5 4 5-4M19 40l5-4 5 4M8 21l6-1 1-6M40 27l-6 1-1 6M8 27l6 1 1 6M40 21l-6-1-1-6"/></svg>`};
+
+/* =====================================================================
+   ATELIER PHOTO — couches détourées vues de côté (assets/atelier/photo/*.webp)
+   La pile flotte (vue éclatée) pendant la composition, puis se referme.
+   Pour ajouter un ingrédient : déposer son .webp et son ratio (hauteur/largeur) dans PH_R.
+   ===================================================================== */
+const PH_R={"andalouse": 0.209, "marine": 0.205, "pain-dessus": 0.307, "pain": 0.24, "salade": 0.243};
+const PH=(()=>{
+  const SRC=id=>`assets/atelier/photo/${id}.webp`;
+  /* sauces : 4 photos, les autres sont recolorées */
+  const SAUCE={mayo:["mayo",""],blanche:["mayo","sepia(.12)"],tartare:["mayo","sepia(.35) hue-rotate(35deg)"],
+    andalouse:["andalouse",""],cocktail:["andalouse","hue-rotate(-28deg) saturate(.75) brightness(1.12)"],algerienne:["andalouse","hue-rotate(-10deg) saturate(1.25)"],
+    brasil:["andalouse","hue-rotate(18deg) saturate(1.3)"],americaine:["andalouse","hue-rotate(-14deg) brightness(.95)"],
+    ketchup:["ketchup",""],harissa:["ketchup","brightness(.78) saturate(1.35)"],pilipili:["ketchup","hue-rotate(8deg) brightness(.88)"],samourai:["samourai",""]};
+  const BASE={sandwich:["pain","pain-dessus"],panini:["panini","panini-dessus"],durum:["durum",null],msemen:["msemen",null]};
+  const ORDER=["salade","marine","pane","cordonbleu","hamburger","poisson","merguez","kefta","boulette","pouletfroid","thonmayo","thonpiquant","club",
+    "fromage","oeuf","patate","croquette","tortilla","tomate","oignon","poivron","mais","carotte","feta","olive","oignonfrit"];
+  const has=id=>id in PH_R;
+  const imgOf=id=>SAUCE[id]?SAUCE[id][0]:BASE[id]?(BASE[id][1]||BASE[id][0]):id;
+  function layers(sel){
+    const b=BASE[sel.base]||BASE.sandwich,L=[{k:"base",img:b[0]}];
+    ORDER.forEach(o=>{if(sel.items.includes(o))L.push({k:o,img:o})});
+    sel.sauces.forEach(x=>{const m=SAUCE[x]||[x,""];L.push({k:x,img:m[0],f:m[1]})});
+    if(b[1])L.push({k:"lid",img:b[1]});
+    return L.filter(l=>has(l.img));
+  }
+  let cur=[],el=null;
+  function render(box,sel,fresh){
+    el=box;const L=layers(sel),key=L.map(l=>l.k+l.img).join();
+    if(box.dataset.key!==key){
+      box.dataset.key=key;
+      box.innerHTML=`<div class="pst">${L.map((l,i)=>`<div class="pl${l.k===fresh?" drop":""}" data-k="${l.k}" style="z-index:${i+1}"><img src="${SRC(l.img)}" alt="" style="--d:${(-i*.7).toFixed(1)}s${l.f?`;filter:${l.f}`:""}" draggable="false"></div>`).join("")}</div><div class="psh"></div>`;
+    }
+    cur=L;layout(box.classList.contains("closed"));
+  }
+  /* positions : vue éclatée (écarts) ou refermée (les couches se posent les unes sur les autres) */
+  function layout(closed){
+    if(!el||!cur.length)return;
+    const st=el.parentNode,W=Math.min(st.clientWidth*.86,460),H=st.clientHeight-40;
+    const hs=cur.map(l=>PH_R[l.img]*W),n=cur.length;
+    const c=(i,g)=>closed?hs[i]*(i===0?.5:l2(cur[i])):hs[i]*.5+g;
+    const l2=l=>/^(salade|tomate|oignon|mais|carotte|feta|olive|oignonfrit|poivron)$/.test(l.k)||SAUCE[l.k]?.22:.36;
+    let g=0;
+    if(!closed){let base=0;for(let i=0;i<n-1;i++)base+=hs[i]*.5;base+=hs[n-1];g=Math.max(6,Math.min(W*.13,(H*.96-base)/Math.max(1,n-1)))}
+    let y=0;const off=[];for(let i=0;i<n;i++){off.push(y);if(i<n-1)y+=c(i,g)}
+    const tot=y+hs[n-1],k=Math.min(1,H/tot);
+    const pst=el.querySelector(".pst");pst.style.width=W+"px";pst.style.height=tot+"px";pst.style.transform=`scale(${k.toFixed(3)})`;
+    [...pst.children].forEach((d,i)=>d.style.transform=`translateY(${(-off[i]).toFixed(1)}px)`);
+    el.classList.toggle("closed",!!closed);
+  }
+  function icon(id){const i=imgOf(id);if(!has(i))return null;const r=PH_R[i],w=118,h=w*r;
+    return `<image href="${SRC(i)}" x="${-w/2}" y="${(-h/2).toFixed(1)}" width="${w}" height="${h.toFixed(1)}"${SAUCE[id]&&SAUCE[id][1]?` style="filter:${SAUCE[id][1]}"`:""}/>`}
+  const src=id=>{const i=imgOf(id);return has(i)?SRC(i):null};
+  addEventListener("resize",()=>{if(el&&cur.length)layout(el.classList.contains("closed"))});
+  return {render,layout,icon,src,has:id=>has(imgOf(id))};
+})();
 function atlIcon(k,x){
   if(k==="boisson")return `<g transform="translate(-20 -30)">${can(x).replace('<svg viewBox="0 0 40 60">','').replace('</svg>','')}</g>`;
   if(k==="extras")return x.ic==="tira"?TIRA(x.col):XIC[x.id]?XIC[x.id]():ART.icon(x.ic);
-  return ART.icon(x.id);
+  return PH.icon(x.id)||ART.icon(x.id);
 }
 
 /* =====================================================================
@@ -1866,7 +1937,7 @@ const LID_OPEN=-.72;
 /* refonte : la pile flotte (vue éclatée) puis se referme à la fin */
 const EXPLODE=true;
 const atlGap=()=>{const n=ART.count(atlSel())+1;return Math.max(14,Math.min(48,230/n))};
-function atlCompress(){document.querySelectorAll("#stageSvg .lyw").forEach(g=>g.style.transform="translateY(0px) scaleY(1)")}
+function atlCompress(){PH.layout(true)}
 const atlReset=()=>{A={step:0,temp:null,base:"sandwich",viande:null,crud:[],sauces:[],supps:[],boisson:null,extras:[],qty:1,lid:EXPLODE?1:LID_OPEN,closing:false}};atlReset();
 let lidRaf;
 function syncLid(){
@@ -1897,7 +1968,7 @@ const atlHasLid=()=>A.base==="sandwich"||A.base==="panini";
 function atlPrice(){let p=A.viande?fid("viande",A.viande).price:0;p+=fid("base",A.base).price;A.supps.forEach(e=>p+=fid("supps",e).price);return p}
 function atlTotal(){let p=atlPrice();if(A.boisson)p+=fid("boisson",A.boisson).price;A.extras.forEach(e=>p+=fid("extras",e).price);return p}
 function atlSel(){return{base:A.base,items:[A.viande,...A.crud,...A.supps].filter(Boolean),sauces:A.sauces}}
-function drawStage(fresh){$("#stageSvg").innerHTML=ART.scene(atlSel(),fresh,{y:150,lid:true,gap:EXPLODE?(A.closing?0:atlGap()):null});ART.setLid(A.lid);$("#livep").innerHTML=A.viande?fmt(atlTotal()):`<small>dès</small>${fmt(isCold()?5:6.5)}`;ambiance()}
+function drawStage(fresh){if(!A.closing)$("#stageSvg").classList.remove("closed");PH.render($("#stageSvg"),atlSel(),fresh);$("#livep").innerHTML=A.viande?fmt(atlTotal()):`<small>dès</small>${fmt(isCold()?5:6.5)}`;ambiance()}
 function openAtelier(){
   $("#atl").classList.add("on");document.documentElement.style.overflow="hidden";
   ART.preload();drawStage();drawPanel();
@@ -1967,7 +2038,7 @@ function pick(st,id,btn){
 }
 function fly(btn,id,done){
   const from=btn.querySelector(".bub").getBoundingClientRect(),to=$("#stageSvg").getBoundingClientRect();
-  const el=document.createElement("div");el.className="fly";el.innerHTML=`<svg viewBox="-40 -40 80 80">${ART.icon(id)}</svg>`;
+  const el=document.createElement("div");el.className="fly";el.innerHTML=PH.src(id)?`<img src="${PH.src(id)}" alt="">`:`<svg viewBox="-40 -40 80 80">${ART.icon(id)}</svg>`;
   el.style.left=(from.left+from.width/2-31)+"px";el.style.top=(from.top+from.height/2-31)+"px";document.body.appendChild(el);
   const dx=to.left+to.width/2-(from.left+from.width/2),dy=to.top+to.height/2-(from.top+from.height/2);
   if(!el.animate){el.remove();done();return}
